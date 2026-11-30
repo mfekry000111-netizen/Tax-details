@@ -360,6 +360,48 @@
         }
         input:focus, select:focus { outline: none; border-color: var(--blue-primary); box-shadow: 0 0 0 3px rgba(0,0,0,0.1); }
 
+        .input-with-mic {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .input-with-mic input {
+            flex: 1;
+        }
+        .mic-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            border: 1px solid var(--blue-border);
+            background: var(--blue-light);
+            color: var(--blue-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            font-size: 1.15rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+        .mic-btn:hover { transform: scale(1.06); background: var(--blue-primary); color: #ffffff; }
+        .mic-btn.recording {
+            background: #dc2626 !important;
+            color: #ffffff !important;
+            border-color: #991b1b !important;
+            animation: pulseMic 1s infinite;
+        }
+        @keyframes pulseMic {
+            0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6); }
+            70% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+        }
+        .ltr-num-input {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: plaintext;
+        }
+
         .phone-input-wrapper {
             display: flex;
             align-items: center;
@@ -390,13 +432,21 @@
         }
         button.action-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
 
+        .sample-view-btn {
+            width: 100%; padding: 12px; background: #0d9488; color: #ffffff; border: none;
+            border-radius: 10px; font-size: 1rem; font-weight: 700; margin-top: 10px; cursor: pointer;
+            transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 8px;
+            box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25);
+        }
+        .sample-view-btn:hover { background: #0f766e; transform: translateY(-1px); }
+
         .results { 
             margin-top: 25px; background: var(--gray-light); color: var(--text-main); padding: 24px; 
             border-radius: 16px; border: 1px solid var(--gray-border); 
         }
         
         .result-box-item {
-            display: flex; justify-content: space-between; align-items: center; border-radius: 10px;
+            display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-radius: 10px;
             padding: 11px 15px; font-size: 0.95rem; font-weight: 600; margin-bottom: 10px;
             background: var(--card-bg); border: 1px solid var(--gray-border); color: var(--text-main);
         }
@@ -417,14 +467,241 @@
         .box-addition-final span:last-child { font-size: 1.2rem; font-weight: 800; color: #38bdf8 !important; }
 
         .tax-breakdown-wrapper {
-            background: var(--card-bg); border: 1px solid var(--gray-border); border-radius: 10px; padding: 8px; margin-top: 10px;
+            background: var(--card-bg); border: 1px solid var(--gray-border); border-radius: 10px; padding: 10px; margin-top: 10px;
+            overflow: hidden;
         }
-        .breakdown-box { display: flex; flex-direction: column; gap: 4px; }
+        .breakdown-box { display: flex; flex-direction: column; gap: 7px; }
         .breakdown-item { 
-            display: flex; justify-content: space-between; align-items: center; border-radius: 6px; 
-            padding: 6px 10px; font-size: 0.85rem; font-weight: 600; background: var(--gray-light); border: 1px solid var(--gray-border); color: var(--text-main);
+            display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-radius: 8px; 
+            padding: 8px 12px; font-size: 0.85rem; font-weight: 600; background: var(--gray-light); border: 1px solid var(--gray-border); color: var(--text-main);
+            word-break: break-word;
         }
-        .breakdown-item span:last-child { font-weight: 700; font-size: 0.9rem; color: var(--blue-primary); }
+        .breakdown-item span:first-child { flex: 1 1 210px; line-height: 1.5; }
+        .breakdown-item span:last-child {
+            font-weight: 800; font-size: 0.88rem; color: var(--blue-primary);
+            background: var(--card-bg); border: 1px solid var(--blue-border);
+            padding: 4px 10px; border-radius: 6px; direction: ltr; text-align: center;
+            max-width: 100%; overflow-wrap: anywhere;
+        }
+
+        .sub-breakdown-item {
+            display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-radius: 7px;
+            padding: 6px 12px; font-size: 0.81rem; font-weight: 600; background: var(--blue-light);
+            border: 1px dashed var(--blue-border); color: var(--text-main); margin: 1px 10px;
+        }
+        .sub-breakdown-item span:first-child { flex: 1 1 180px; line-height: 1.45; }
+        .sub-breakdown-item span:last-child {
+            font-weight: 800; color: var(--blue-primary); background: var(--card-bg);
+            padding: 3px 8px; border-radius: 5px; border: 1px solid var(--blue-border);
+            direction: ltr; text-align: center; max-width: 100%;
+        }
+
+        .step-header-item {
+            display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-radius: 8px;
+            padding: 8px 12px; font-size: 0.85rem; font-weight: 700; background: var(--blue-light);
+            border: 1px solid var(--blue-border); color: var(--text-main); margin-top: 3px;
+        }
+        .step-header-item span:first-child { flex: 1 1 200px; line-height: 1.5; }
+        .step-header-item span:last-child {
+            color: #ffffff; background: var(--blue-primary); font-weight: 800;
+            padding: 4px 10px; border-radius: 6px; direction: ltr; text-align: center; max-width: 100%;
+        }
+
+        /* تنسيق ورقة A4 لعرض العينة بشكل مضغوط وشيك ومتناسق */
+        .a4-sheet-container {
+            width: 210mm;
+            max-width: 100%;
+            margin: 0 auto;
+            background: #ffffff;
+            color: #0f172a;
+            padding: 10mm 11mm;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+        .a4-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 1px solid #93c5fd;
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin-bottom: 10px;
+        }
+        .a4-top-title {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: #1e3a8a;
+            line-height: 1.4;
+        }
+        .a4-icon-save {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid #1d4ed8;
+            background: #ffffff;
+            color: #1d4ed8;
+            font-size: 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.15s;
+        }
+        .a4-icon-save:hover { transform: scale(1.08); background: #1d4ed8; color: #ffffff; }
+        .a4-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        .a4-summary-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid #1d4ed8;
+            border-radius: 7px;
+            padding: 6px 6px;
+            text-align: center;
+        }
+        .a4-summary-card .lbl {
+            font-size: 0.7rem;
+            color: #475569;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+        .a4-summary-card .val {
+            font-size: 0.84rem;
+            color: #0f172a;
+            font-weight: 800;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+        .a4-section-heading {
+            font-weight: 800;
+            color: #1e3a8a;
+            font-size: 0.84rem;
+            margin-bottom: 8px;
+            padding: 5px 10px;
+            background: #f1f5f9;
+            border-right: 4px solid #1d4ed8;
+            border-radius: 4px;
+        }
+        .a4-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 7px;
+        }
+        .a4-step-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            padding: 7px 9px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 5px;
+        }
+        .a4-step-card.full-span {
+            grid-column: 1 / -1;
+        }
+        .a4-step-card.highlight {
+            background: #eff6ff;
+            border-color: #93c5fd;
+        }
+        .a4-step-card.final-highlight {
+            grid-column: 1 / -1;
+            background: #0f172a;
+            border-color: #0f172a;
+            color: #ffffff;
+        }
+        .a4-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .a4-card-title {
+            font-weight: 800;
+            font-size: 0.79rem;
+            color: #1e293b;
+        }
+        .a4-step-card.final-highlight .a4-card-title { color: #ffffff; }
+        .a4-card-badge {
+            font-weight: 800;
+            font-size: 0.8rem;
+            color: #1d4ed8;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 2px 8px;
+            border-radius: 5px;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+        .a4-step-card.highlight .a4-card-badge {
+            background: #1d4ed8;
+            color: #ffffff;
+            border-color: #1d4ed8;
+        }
+        .a4-step-card.final-highlight .a4-card-badge {
+            background: #38bdf8;
+            color: #0f172a;
+            border-color: #38bdf8;
+            font-size: 0.86rem;
+        }
+        .a4-card-explain {
+            font-size: 0.73rem;
+            color: #475569;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 5px;
+            padding: 4px 7px;
+            line-height: 1.45;
+            word-break: break-word;
+        }
+        .a4-step-card.highlight .a4-card-explain {
+            background: #ffffff;
+            border-color: #93c5fd;
+        }
+        .a4-step-card.final-highlight .a4-card-explain {
+            background: #1e293b;
+            border-color: #334155;
+            color: #e2e8f0;
+        }
+        .a4-slices-mini {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px;
+            margin-top: 2px;
+        }
+        .a4-slices-mini .sub-breakdown-item {
+            margin: 0;
+            padding: 4px 7px;
+            font-size: 0.72rem;
+            background: #f8fafc;
+        }
+
+        @media print {
+            @page { size: A4 portrait; margin: 6mm; }
+            body * { visibility: hidden; }
+            #captureSampleA4Area, #captureSampleA4Area * { visibility: visible; }
+            #captureSampleA4Area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none;
+                border: none;
+                padding: 4mm;
+            }
+            .a4-cards-grid { grid-template-columns: repeat(2, 1fr) !important; }
+            .no-print-icon { display: none !important; }
+        }
 
         /* شريط السحب السفلي المباشر وميزة السحب للعمود */
         .tax-table-container { 
@@ -472,9 +749,7 @@
             width: 100%; padding: 4px 6px; font-size: 0.8rem; border: 1px solid var(--blue-border); border-radius: 4px; background: var(--card-bg); color: var(--text-main); text-align: center; font-weight: 600;
         }
         .tax-table-container td input.batch-edit-name, .tax-table-container th.col-name-th {
-            width: 130px !important;
-            min-width: 130px !important;
-            text-align: right !important;
+            text-align: right;
         }
 
         /* سهم الترتيب داخل دائرة */
@@ -559,6 +834,9 @@
         @media (max-width: 640px) {
             body { padding: 40px 5px 10px 5px; }
             .app-card { padding: 15px; }
+            .a4-summary-grid { grid-template-columns: repeat(2, 1fr); }
+            .a4-cards-grid { grid-template-columns: 1fr; }
+            .a4-slices-mini { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -602,23 +880,33 @@
             </div>
             <div class="input-group">
                 <label>اسم الموظف أو رقم الصرف:</label>
-                <input type="text" id="s1_empName" placeholder="مثال: أحمد محمد..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterCustomDropdown(1)" onfocus="filterCustomDropdown(1)">
+                <div class="input-with-mic">
+                    <input type="text" id="s1_empName" placeholder="مثال: أحمد محمد..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterCustomDropdown(1)" onfocus="filterCustomDropdown(1)">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s1_empName', 'name', this)" title="إدخال صوتي للاسم أو رقم الصرف">🎙️</button>
+                </div>
                 <div id="s1_dropdown" class="custom-dropdown hidden-dropdown"></div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>رقم الصرف:</label>
-                <input type="text" id="s1_payId" placeholder="ابحث برقم الصرف..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterPayIdDropdown(1)" onfocus="filterPayIdDropdown(1)">
+                <div class="input-with-mic">
+                    <input type="text" id="s1_payId" class="ltr-num-input" placeholder="ابحث برقم الصرف..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterPayIdDropdown(1)" onfocus="filterPayIdDropdown(1)">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s1_payId', 'number', this)" title="إدخال صوتي لرقم الصرف">🎙️</button>
+                </div>
                 <div id="s1_payId_dropdown" class="custom-dropdown hidden-dropdown"></div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>الرقم القومي:</label>
-                <input type="text" id="s1_natId" placeholder="ابحث بالرقم القومي..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterNatIdDropdown(1)" onfocus="filterNatIdDropdown(1)">
+                <div class="input-with-mic">
+                    <input type="text" id="s1_natId" class="ltr-num-input" placeholder="ابحث بالرقم القومي..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterNatIdDropdown(1)" onfocus="filterNatIdDropdown(1)">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s1_natId', 'number', this)" title="إدخال صوتي للرقم القومي">🎙️</button>
+                </div>
                 <div id="s1_natId_dropdown" class="custom-dropdown hidden-dropdown"></div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>رقم التليفون:</label>
                 <div class="phone-input-wrapper">
-                    <input type="text" id="s1_phone" placeholder="ابحث برقم التليفون..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterPhoneDropdown(1); updateContactLinks(1);" onfocus="filterPhoneDropdown(1)">
+                    <input type="text" id="s1_phone" class="ltr-num-input" placeholder="ابحث برقم التليفون..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterPhoneDropdown(1); updateContactLinks(1);" onfocus="filterPhoneDropdown(1)">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s1_phone', 'number', this)" title="إدخال صوتي لرقم التليفون">🎙️</button>
                     <a id="s1_callBtn" href="#" class="contact-action-btn call-btn" title="اتصال هاتفي" style="display:none;">📞</a>
                     <a id="s1_waBtn" href="#" target="_blank" class="contact-action-btn whatsapp-btn" title="مراسلة واتساب" style="display:none;">
                         <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01C17.18 3.03 14.69 2 12.04 2zM12.04 20.1c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.25-2.83-1.25-4.38 0-4.56 3.71-8.27 8.27-8.27 2.21 0 4.29.86 5.85 2.42 1.56 1.56 2.42 3.64 2.42 5.85 0 4.56-3.71 8.27-8.27 8.27zm4.53-6.19c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.13-.57.13-.17.25-.66.81-.81.98-.15.17-.3.19-.55.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.15-.25-.02-.39.11-.52.11-.11.25-.3.38-.45.13-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.06-.13-.57-1.38-.78-1.89-.2-.48-.41-.42-.57-.43h-.49c-.17 0-.45.06-.69.32-.24.25-.91.89-.91 2.17 0 1.28.93 2.52 1.06 2.7.13.18 1.83 2.79 4.43 3.91.62.27 1.1.43 1.48.55.62.2 1.18.17 1.62.1.5-.08 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
@@ -632,11 +920,17 @@
             <div class="section-title">ثانياً: الاستحقاقات ومدة العمل الثابتة</div>
             <div class="input-group">
                 <label>إجمالي الاستحقاقات (جنية):</label>
-                <input type="number" id="grossSalary" value="" placeholder="أدخل الاستحقاقات" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <div class="input-with-mic">
+                    <input type="number" id="grossSalary" class="ltr-num-input" value="" placeholder="أدخل الاستحقاقات" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('grossSalary', 'number', this)" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>مدة العمل الشهرية (ثابتة):</label>
-                <input type="number" id="attendanceDays" value="30" readonly style="font-weight:bold;" autocomplete="off">
+                <div class="input-with-mic">
+                    <input type="number" id="attendanceDays" class="ltr-num-input" value="30" readonly style="font-weight:bold;" autocomplete="off">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('attendanceDays', 'number', this)" title="إدخال صوتي" disabled style="opacity:0.45; cursor:not-allowed;">🎙️</button>
+                </div>
             </div>
         </div>
 
@@ -655,35 +949,59 @@
             </div>
             <div class="input-group" id="s1_disabilityGroup" style="display: none; margin-top: 10px;">
                 <label>إعفاء الإعاقة (جنية - قابل للتعديل):</label>
-                <input type="number" id="s1_disabilityEx" value="0" placeholder="833.33" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <div class="input-with-mic">
+                    <input type="number" id="s1_disabilityEx" class="ltr-num-input" value="0" placeholder="833.33" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s1_disabilityEx', 'number', this)" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>العلاوة المنضمة (جنية):</label>
-                <input type="number" id="allowance" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <div class="input-with-mic">
+                    <input type="number" id="allowance" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('allowance', 'number', this)" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>التأمينات الاجتماعية (جنية):</label>
-                <input type="number" id="insurance" value="" placeholder="1670" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <div class="input-with-mic">
+                    <input type="number" id="insurance" class="ltr-num-input" value="" placeholder="1670" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('insurance', 'number', this)" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>قسط مدة سابقة (جنية):</label>
-                <input type="number" id="prevLoan" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <div class="input-with-mic">
+                    <input type="number" id="prevLoan" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('prevLoan', 'number', this)" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>اشتراكات الصناديق (جنية):</label>
-                <input type="number" id="funds" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <div class="input-with-mic">
+                    <input type="number" id="funds" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('funds', 'number', this)" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>الإعفاء الشخصي والشريحة الشهري:</label>
-                <input type="number" id="personalExemption" value="5000" readonly autocomplete="off">
+                <div class="input-with-mic">
+                    <input type="number" id="personalExemption" class="ltr-num-input" value="5000" readonly autocomplete="off">
+                    <button type="button" class="mic-btn" disabled style="opacity:0.45; cursor:not-allowed;" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>الأرباح (جنية):</label>
-                <input type="number" id="otherExemption" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <div class="input-with-mic">
+                    <input type="number" id="otherExemption" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('otherExemption', 'number', this)" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>استقطاعات أخرى (سكر ومحمول وشهدا وغيره):</label>
-                <input type="number" id="otherDeductions" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <div class="input-with-mic">
+                    <input type="number" id="otherDeductions" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('otherDeductions', 'number', this)" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
         </div>
 
@@ -735,23 +1053,33 @@
             </div>
             <div class="input-group">
                 <label>اسم الموظف أو رقم الصرف:</label>
-                <input type="text" id="s2_empName" placeholder="مثال: أحمد محمد..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterCustomDropdown(2)" onfocus="filterCustomDropdown(2)">
+                <div class="input-with-mic">
+                    <input type="text" id="s2_empName" placeholder="مثال: أحمد محمد..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterCustomDropdown(2)" onfocus="filterCustomDropdown(2)">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s2_empName', 'name', this)" title="إدخال صوتي للاسم أو رقم الصرف">🎙️</button>
+                </div>
                 <div id="s2_dropdown" class="custom-dropdown hidden-dropdown"></div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>رقم الصرف:</label>
-                <input type="text" id="s2_payId" placeholder="ابحث برقم الصرف..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterPayIdDropdown(2)" onfocus="filterPayIdDropdown(2)">
+                <div class="input-with-mic">
+                    <input type="text" id="s2_payId" class="ltr-num-input" placeholder="ابحث برقم الصرف..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterPayIdDropdown(2)" onfocus="filterPayIdDropdown(2)">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s2_payId', 'number', this)" title="إدخال صوتي لرقم الصرف">🎙️</button>
+                </div>
                 <div id="s2_payId_dropdown" class="custom-dropdown hidden-dropdown"></div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>الرقم القومي:</label>
-                <input type="text" id="s2_natId" placeholder="ابحث برقم القومي..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterNatIdDropdown(2)" onfocus="filterNatIdDropdown(2)">
+                <div class="input-with-mic">
+                    <input type="text" id="s2_natId" class="ltr-num-input" placeholder="ابحث برقم القومي..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterNatIdDropdown(2)" onfocus="filterNatIdDropdown(2)">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s2_natId', 'number', this)" title="إدخال صوتي للرقم القومي">🎙️</button>
+                </div>
                 <div id="s2_natId_dropdown" class="custom-dropdown hidden-dropdown"></div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>رقم التليفون:</label>
                 <div class="phone-input-wrapper">
-                    <input type="text" id="s2_phone" placeholder="ابحث برقم التليفون..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterPhoneDropdown(2); updateContactLinks(2);" onfocus="filterPhoneDropdown(2)">
+                    <input type="text" id="s2_phone" class="ltr-num-input" placeholder="ابحث برقم التليفون..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterPhoneDropdown(2); updateContactLinks(2);" onfocus="filterPhoneDropdown(2)">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s2_phone', 'number', this)" title="إدخال صوتي لرقم التليفون">🎙️</button>
                     <a id="s2_callBtn" href="#" class="contact-action-btn call-btn" title="اتصال هاتفي" style="display:none;">📞</a>
                     <a id="s2_waBtn" href="#" target="_blank" class="contact-action-btn whatsapp-btn" title="مراسلة واتساب" style="display:none;">
                         <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01C17.18 3.03 14.69 2 12.04 2zM12.04 20.1c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.25-2.83-1.25-4.38 0-4.56 3.71-8.27 8.27-8.27 2.21 0 4.29.86 5.85 2.42 1.56 1.56 2.42 3.64 2.42 5.85 0 4.56-3.71 8.27-8.27 8.27zm4.53-6.19c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.13-.57.13-.17.25-.66.81-.81.98-.15.17-.3.19-.55.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.15-.25-.02-.39.11-.52.11-.11.25-.3.38-.45.13-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.06-.13-.57-1.38-.78-1.89-.2-.48-.41-.42-.57-.43h-.49c-.17 0-.45.06-.69.32-.24.25-.91.89-.91 2.17 0 1.28.93 2.52 1.06 2.7.13.18 1.83 2.79 4.43 3.91.62.27 1.1.43 1.48.55.62.2 1.18.17 1.62.1.5-.08 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
@@ -765,15 +1093,24 @@
             <div class="section-title">ثانياً: بيانات الوعاء والضريبة السابقة</div>
             <div class="input-group">
                 <label>آخر وعاء سابق (جنية):</label>
-                <input type="number" id="s2_prevBase" value="" placeholder="فارغ إن لم يوجد" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <div class="input-with-mic">
+                    <input type="number" id="s2_prevBase" class="ltr-num-input" value="" placeholder="فارغ إن لم يوجد" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s2_prevBase', 'number', this)" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>مدة العمل الخاصة بأخر وعاء سابق (أيام):</label>
-                <input type="number" id="s2_prevWorkDays" value="" placeholder="فارغ إن لم يوجد" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <div class="input-with-mic">
+                    <input type="number" id="s2_prevWorkDays" class="ltr-num-input" value="" placeholder="فارغ إن لم يوجد" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s2_prevWorkDays', 'number', this)" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>ضريبة آخر وعاء سابق (جنية):</label>
-                <input type="number" id="s2_prevTax" value="" placeholder="فارغ إن لم يوجد" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <div class="input-with-mic">
+                    <input type="number" id="s2_prevTax" class="ltr-num-input" value="" placeholder="فارغ إن لم يوجد" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s2_prevTax', 'number', this)" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
         </div>
 
@@ -781,11 +1118,17 @@
             <div class="section-title">ثالثاً: الاستحقاقات (الفترة الحالية)</div>
             <div class="input-group">
                 <label>إجمالي الاستحقاقات (المرتب والبدلات والحوافز) (جنية):</label>
-                <input type="number" id="s2_gross" value="" placeholder="أدخل استحقاقات الفترة" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <div class="input-with-mic">
+                    <input type="number" id="s2_gross" class="ltr-num-input" value="" placeholder="أدخل استحقاقات الفترة" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s2_gross', 'number', this)" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>مدة العمل بالفترة (أيام):</label>
-                <input type="number" id="s2_days" value="" placeholder="أدخل عدد أيام الفترة يدويآ" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="updatePersonalEx()">
+                <div class="input-with-mic">
+                    <input type="number" id="s2_days" class="ltr-num-input" value="" placeholder="أدخل عدد أيام الفترة يدويآ" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="updatePersonalEx()">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s2_days', 'number', this)" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
         </div>
 
@@ -804,31 +1147,52 @@
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>الإعفاء الشخصي بالفترة (جنية - منسب تلقائياً وقابل للتعديل):</label>
-                <input type="number" id="s2_personalEx" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="updateDisabilityEx()">
+                <div class="input-with-mic">
+                    <input type="number" id="s2_personalEx" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="updateDisabilityEx()">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s2_personalEx', 'number', this)" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
             <div class="input-group" id="disabilityGroup" style="margin-top: 10px;">
                 <label>إعفاء الإعاقة (جنية - بحد أقصى 833.33):</label>
-                <input type="number" id="s2_disabilityEx" value="0" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <div class="input-with-mic">
+                    <input type="number" id="s2_disabilityEx" class="ltr-num-input" value="0" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s2_disabilityEx', 'number', this)" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>العلاوة المنضمة (جنية - منسبة تلقائياً وقابلة للتعديل):</label>
-                <input type="number" id="s2_allowance" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <div class="input-with-mic">
+                    <input type="number" id="s2_allowance" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s2_allowance', 'number', this)" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>التأمينات الاجتماعية (جنية):</label>
-                <input type="number" id="s2_insurance" value="" placeholder="1670" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <div class="input-with-mic">
+                    <input type="number" id="s2_insurance" class="ltr-num-input" value="" placeholder="1670" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s2_insurance', 'number', this)" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>قسط مدة سابقة (جنية):</label>
-                <input type="number" id="s2_prevLoan" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <div class="input-with-mic">
+                    <input type="number" id="s2_prevLoan" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s2_prevLoan', 'number', this)" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>الصناديق الخاصة (مدخل يدوي):</label>
-                <input type="number" id="s2_funds" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <div class="input-with-mic">
+                    <input type="number" id="s2_funds" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s2_funds', 'number', this)" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>الأرباح / إعفاءات أخرى (جنية):</label>
-                <input type="number" id="s2_profits" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <div class="input-with-mic">
+                    <input type="number" id="s2_profits" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="mic-btn" onclick="startVoiceInput('s2_profits', 'number', this)" title="إدخال صوتي">🎙️</button>
+                </div>
             </div>
         </div>
 
@@ -913,6 +1277,11 @@
                 <div class="breakdown-box" id="s2_additionBreakdown"></div>
             </div>
 
+            <!-- زر عرض العينة أسفل التشريح الخاص بالتعلية -->
+            <button type="button" class="sample-view-btn" onclick="openSampleSheetModal()">
+                📄 عرض العينة (ورقة A4 للطباعة والحفظ)
+            </button>
+
             <div class="result-box-item box-addition-final" style="margin-top: 12px;">
                 <span>إجمالي التعلية:</span>
                 <span id="s2_additionAmount">0 ج.م</span>
@@ -944,6 +1313,13 @@ let s2_employeeSelected = false;
 let batchEmployeesData = [];
 let customColumns = []; // تخزين الأعمدة المضافة مخصصاً
 let currentSelectedEmpIndex = -1;
+let lastSampleCalculationData = null;
+
+function fmt4(num) {
+    var n = parseFloat(num);
+    if (isNaN(n)) return "0";
+    return parseFloat(n.toFixed(4)).toString();
+}
 
 try {
     let savedTheme = localStorage.getItem('appThemePreference');
@@ -974,6 +1350,7 @@ function openSettingsModal() {
             <div class="settings-menu-item" onclick="setTheme('fantasy')">✨ سيم خيالي</div>
             <div class="settings-menu-item" onclick="setTheme('ai')">🤖 سيم AI (ذكاء اصطناعي)</div>
             <div class="settings-menu-item" onclick="openTaxConstantsModal()" style="color:var(--blue-primary); border-color:var(--blue-border);">📊 قانون وجدول الثوابت الضريبية</div>
+            <div class="settings-menu-item" onclick="openAdditionBaseTableModal()" style="color:var(--blue-primary); border-color:var(--blue-border);">📐 جدول وعاء التعلية (حدود الوعاء المستهدف وتحديد فئة القانون)</div>
             <div class="settings-menu-item" onclick="openTaxConstantExplanationModal()" style="color:var(--blue-primary); border-color:var(--blue-border);">💡 الشرح وقواعد احتساب الضريبة (مع جدول الثوابت وتفصيلها)</div>
         </div>
     `;
@@ -1021,6 +1398,124 @@ function openTaxConstantsModal() {
     `;
     document.getElementById('modalActionsBar').innerHTML = '<button type="button" class="modal-btn" onclick="saveModalAsImage()">💾 حفظ جدول القانون كصورة كاملة</button>';
     showModal("قانون وجدول شرائح الدخل الضريبي", tableHTML);
+}
+
+/* جدول وعاء التعلية: يوضح حدود الوعاء المستهدف وكيفية تحديد فئة القانون والشرائح */
+function openAdditionBaseTableModal() {
+    var baseTableHTML = `
+        <div id="captureTaxTableArea" style="background:var(--card-bg); padding:10px; border-radius:10px;">
+            <p style="font-size:0.86rem; margin-bottom:12px; line-height:1.65; font-weight:600;">
+                جدول حدود الوعاء المستهدف (بعد خصم الضريبة) وكيفية اختيار فئة القانون وتشريح الشرائح:
+                عند وجود صافي بعد الضريبة مثلاً في حدود 900,000 إلى 910,000 أو أعلى، فإن الوعاء قبل الضريبة يتجاوز 1,200,000 جنيه، فيُعامل في المعادلة الجبرية والتشريح ضمن فئة (أكثر من 1,200,000 جنيه).
+            </p>
+            <div class="tax-table-container">
+                <table style="table-layout: auto; min-width: 1120px;">
+                    <thead>
+                        <tr>
+                            <th style="min-width: 175px;">حدود الوعاء المستهدف (الصافي)</th>
+                            <th style="min-width: 170px;">حدود الوعاء السنوي المتوقع (قبل الضريبة)</th>
+                            <th style="min-width: 150px;">فئة القانون المعتمدة</th>
+                            <th style="min-width: 90px;">الثابت</th>
+                            <th style="min-width: 90px;">المتمم</th>
+                            <th style="min-width: 345px; text-align:right; padding-right:10px;">تشريح الشرائح حسب الجدول المرفق</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>من 1 إلى 40,000 ج</strong></td>
+                            <td>من 1 إلى 40,000 ج</td>
+                            <td><strong>لا يتجاوز 600,000 ج</strong></td>
+                            <td>0</td>
+                            <td>1.00</td>
+                            <td style="text-align:right;">حتى 40,000 ج بسعر 0% (معفاة).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>أكثر من 40,000 إلى 53,500 ج</strong></td>
+                            <td>أكثر من 40,000 إلى 55,000 ج</td>
+                            <td><strong>لا يتجاوز 600,000 ج</strong></td>
+                            <td>4,000</td>
+                            <td>0.90</td>
+                            <td style="text-align:right;">0–40k (0%) + ما زاد حتى 55k (10%).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>أكثر من 53,500 إلى 66,250 ج</strong></td>
+                            <td>أكثر من 55,000 إلى 70,000 ج</td>
+                            <td><strong>لا يتجاوز 600,000 ج</strong></td>
+                            <td>6,750</td>
+                            <td>0.85</td>
+                            <td style="text-align:right;">0–40k (0%) + 40–55k (10%) + 55–70k (15%).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>أكثر من 66,250 إلى 170,250 ج</strong></td>
+                            <td>أكثر من 70,000 إلى 200,000 ج</td>
+                            <td><strong>لا يتجاوز 600,000 ج</strong></td>
+                            <td>10,250</td>
+                            <td>0.80</td>
+                            <td style="text-align:right;">0–40k (0%) + 40–55k (10%) + 55–70k (15%) + 70–200k (20%).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>أكثر من 170,250 إلى 325,250 ج</strong></td>
+                            <td>أكثر من 200,000 إلى 400,000 ج</td>
+                            <td><strong>لا يتجاوز 600,000 ج</strong></td>
+                            <td>15,250</td>
+                            <td>0.775</td>
+                            <td style="text-align:right;">حتى 200k كما سبق + 200–400k (22.5%).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>أكثر من 325,250 إلى 471,250 ج</strong></td>
+                            <td>أكثر من 400,000 إلى 595,000 ج</td>
+                            <td><strong>لا يتجاوز 600,000 ج</strong></td>
+                            <td>25,250</td>
+                            <td>0.75</td>
+                            <td style="text-align:right;">0–40k (0%) + 40–55k (10%) + 55–70k (15%) + 70–200k (20%) + 200–400k (22.5%) + ما زاد عن 400k (25%).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>أكثر من 471,250 إلى 543,500 ج</strong></td>
+                            <td>أكثر من 600,000 إلى 697,333 ج</td>
+                            <td><strong>من 600,000 إلى 700,000 ج</strong></td>
+                            <td>21,250</td>
+                            <td>0.75</td>
+                            <td style="text-align:right;">1–55k (10%) + 55–70k (15%) + 70–200k (20%) + 200–400k (22.5%) + ما زاد عن 400k (25%).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>أكثر من 543,500 إلى 615,000 ج</strong></td>
+                            <td>أكثر من 700,000 إلى 795,000 ج</td>
+                            <td><strong>من 700,000 إلى 800,000 ج</strong></td>
+                            <td>18,500</td>
+                            <td>0.75</td>
+                            <td style="text-align:right;">1–70k (15%) + 70–200k (20%) + 200–400k (22.5%) + ما زاد عن 400k (25%).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>أكثر من 615,000 إلى 685,000 ج</strong></td>
+                            <td>أكثر من 800,000 إلى 895,000 ج</td>
+                            <td><strong>من 800,000 إلى 900,000 ج</strong></td>
+                            <td>15,000</td>
+                            <td>0.75</td>
+                            <td style="text-align:right;">1–200k (20%) + 200–400k (22.5%) + ما زاد عن 400k (25%).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>أكثر من 685,000 إلى 900,000 ج</strong></td>
+                            <td>أكثر من 900,000 إلى 1,200,000 ج</td>
+                            <td><strong>من 900,000 إلى 1.2 مليون ج</strong></td>
+                            <td>30,000</td>
+                            <td>0.725</td>
+                            <td style="text-align:right;">1–400k (22.5%) + 400k–1.2M (25%) + ما زاد عن 1.2M (27.5%).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>أكثر من 900,000 ج</strong></td>
+                            <td><strong>أكثر من 1,200,000 ج</strong></td>
+                            <td><strong>أكثر من 1,200,000 ج</strong></td>
+                            <td>30,000</td>
+                            <td>0.725</td>
+                            <td style="text-align:right;">1–1,200,000 ج (25%) + ما زاد عن 1,200,000 ج (27.5%).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    `;
+    document.getElementById('modalActionsBar').innerHTML = '<button type="button" class="modal-btn" onclick="saveModalAsImage()">💾 حفظ جدول وعاء التعلية كصورة كاملة</button>';
+    showModal("جدول وعاء التعلية وتحديد فئة القانون", baseTableHTML);
 }
 
 /* جدول الشرح وقواعد الاحتساب موضحاً الثابت الضريبي وكيف جاء بالتفصيل (مع أزرار توسيع وتضييق الأعمدة لعرض النص كاملاً) */
@@ -1187,6 +1682,176 @@ function saveModalAsImage() {
         actionsBar.style.display = 'flex';
         alert("حدث خطأ أثناء حفظ الصورة: " + err.message);
     });
+}
+
+function saveSampleSheetAsJPG() {
+    var targetElement = document.getElementById('captureSampleA4Area');
+    if (!targetElement) return;
+    var hideBtns = targetElement.querySelectorAll('.no-print-icon');
+    hideBtns.forEach(function(b) { b.style.display = 'none'; });
+
+    html2canvas(targetElement, { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false }).then(function(canvas) {
+        hideBtns.forEach(function(b) { b.style.display = 'inline-flex'; });
+        var link = document.createElement('a');
+        link.download = 'عينة_تشريح_التعلية_A4.jpg';
+        link.href = canvas.toDataURL('image/jpeg', 0.95);
+        link.click();
+    }).catch(function(err) {
+        hideBtns.forEach(function(b) { b.style.display = 'inline-flex'; });
+        alert("حدث خطأ أثناء حفظ الصورة: " + err.message);
+    });
+}
+
+function openSampleSheetModal() {
+    if (!lastSampleCalculationData) {
+        alert("برجاء الضغط على زر (حساب ضريبة مصلحة الضرائب والتعلية) أولاً لعرض العينة.");
+        return;
+    }
+
+    var d = lastSampleCalculationData;
+    var empHeader = (d.empName || d.payId)
+        ? ` — ${d.empName ? d.empName : ''} ${d.payId ? '(رقم الصرف: ' + d.payId + ')' : ''}`
+        : '';
+
+    var sampleHTML = `
+        <div id="captureSampleA4Area" class="a4-sheet-container">
+            <div class="a4-top-bar">
+                <div class="a4-top-title">عينة تشريح حسبة التعلية الضريبية${empHeader}</div>
+                <div style="display:flex; gap:6px;">
+                    <button type="button" class="a4-icon-save no-print-icon" onclick="saveSampleSheetAsJPG()" title="حفظ كصورة JPG">💾</button>
+                    <button type="button" class="a4-icon-save no-print-icon" onclick="window.print()" title="طباعة / حفظ PDF">🖨️</button>
+                </div>
+            </div>
+
+            <div class="a4-summary-grid">
+                <div class="a4-summary-card">
+                    <div class="lbl">الوعاء السابق</div>
+                    <div class="val">${fmt4(d.prevBase)} ج.م</div>
+                </div>
+                <div class="a4-summary-card">
+                    <div class="lbl">الضريبة السابقة</div>
+                    <div class="val">${fmt4(d.prevTax)} ج.م</div>
+                </div>
+                <div class="a4-summary-card">
+                    <div class="lbl">مدة العمل السابقة</div>
+                    <div class="val">${fmt4(d.prevWorkDays)} يوم</div>
+                </div>
+                <div class="a4-summary-card">
+                    <div class="lbl">المكافأة الجديدة</div>
+                    <div class="val">${fmt4(d.gross)} ج.م</div>
+                </div>
+                <div class="a4-summary-card">
+                    <div class="lbl">مدة العمل الحالية</div>
+                    <div class="val">${fmt4(d.workDays)} يوم</div>
+                </div>
+            </div>
+
+            <div class="a4-section-heading">التشريح التفصيلي لحسبة التعلية وكيفية استنتاج كل مبلغ:</div>
+
+            <div class="a4-cards-grid">
+                <div class="a4-step-card">
+                    <div class="a4-card-header">
+                        <span class="a4-card-title">1. صافي المكافأة الحالية بعد الإعفاءات</span>
+                        <span class="a4-card-badge">${fmt4(d.periodNet)} ج.م</span>
+                    </div>
+                    <div class="a4-card-explain">
+                        المكافأة (${fmt4(d.gross)}) - الإعفاءات (${fmt4(d.totalExemptionsPeriod)}) [علاوة ${fmt4(d.allowance)} + تأمينات ${fmt4(d.insurance)} + شخصي ${fmt4(d.personalEx)} + إعاقة ${fmt4(d.disabilityEx)} + قسط ${fmt4(d.prevLoan)} + أرباح ${fmt4(d.profits)} + صناديق ${fmt4(d.funds)}]
+                    </div>
+                </div>
+
+                <div class="a4-step-card">
+                    <div class="a4-card-header">
+                        <span class="a4-card-title">2. مدة العمل المجمعة ومعامل السنة (k)</span>
+                        <span class="a4-card-badge">${fmt4(d.effectiveDays)} يوم (k = ${fmt4(d.k)})</span>
+                    </div>
+                    <div class="a4-card-explain">
+                        ${d.prevWorkDays > 0 ? `المدة السابقة (${fmt4(d.prevWorkDays)}) + الحالية (${fmt4(d.workDays)}) = ${fmt4(d.effectiveDays)} يوم ÷ 360 = ${fmt4(d.k)}` : `المدة الفعلية (${fmt4(d.effectiveDays)} يوم) ÷ 360 = ${fmt4(d.k)}`}
+                    </div>
+                </div>
+
+                <div class="a4-step-card">
+                    <div class="a4-card-header">
+                        <span class="a4-card-title">3. الوعاء السابق المجمع والضريبة السابقة</span>
+                        <span class="a4-card-badge">${fmt4(d.effectiveB0)} ج.م</span>
+                    </div>
+                    <div class="a4-card-explain">
+                        ${d.prevWorkDays > 0 ? `صافي الوعاء السابق (${fmt4(d.prevPeriodNet)}) × 360 ÷ ${fmt4(d.effectiveDays)} = ${fmt4(d.effectiveB0)} ج.م | الضريبة السابقة المعتمدة = ${fmt4(d.effectiveT0)} ج.م` : `الوعاء السابق = ${fmt4(d.effectiveB0)} ج.م | الضريبة السابقة المعتمدة = ${fmt4(d.effectiveT0)} ج.م`}
+                    </div>
+                </div>
+
+                <div class="a4-step-card">
+                    <div class="a4-card-header">
+                        <span class="a4-card-title">4. تنسيب المكافأة والضريبة السابقة سنوياً</span>
+                        <span class="a4-card-badge">${fmt4(d.annualizedNetBonus)} ج.م</span>
+                    </div>
+                    <div class="a4-card-explain">
+                        المكافأة السنوية = (${fmt4(d.periodNet)} ÷ ${fmt4(d.k)}) = ${fmt4(d.annualizedNetBonus)} ج.م | الضريبة السابقة السنوية = (${fmt4(d.effectiveT0)} ÷ ${fmt4(d.k)}) = ${fmt4(d.annualizedPrevTax)} ج.م
+                    </div>
+                </div>
+
+                <div class="a4-step-card highlight">
+                    <div class="a4-card-header">
+                        <span class="a4-card-title">5. الوعاء السنوي المستهدف (الصافي)</span>
+                        <span class="a4-card-badge">${fmt4(d.rhsTarget)} ج.م</span>
+                    </div>
+                    <div class="a4-card-explain">
+                        الوعاء السابق (${fmt4(d.effectiveB0)}) + المكافأة السنوية (${fmt4(d.annualizedNetBonus)}) - الضريبة السابقة السنوية (${fmt4(d.annualizedPrevTax)})
+                    </div>
+                </div>
+
+                <div class="a4-step-card">
+                    <div class="a4-card-header">
+                        <span class="a4-card-title">6. الفئة الضريبية للوعاء المستهدف</span>
+                        <span class="a4-card-badge">ثابت: ${fmt4(d.taxConstant)} | متمم: ${fmt4(d.marginalComplement)}</span>
+                    </div>
+                    <div class="a4-card-explain">
+                        ${d.bracketLabel}
+                    </div>
+                </div>
+
+                <div class="a4-step-card highlight full-span">
+                    <div class="a4-card-header">
+                        <span class="a4-card-title">7. معادلة التعلية الجبرية للوصول إلى الوعاء السنوي النهائي</span>
+                        <span class="a4-card-badge">${fmt4(d.b1Rounded10)} ج.م</span>
+                    </div>
+                    <div class="a4-card-explain">
+                        (الوعاء السنوي المستهدف ${fmt4(d.rhsTarget)} - الثابت الضريبي ${fmt4(d.taxConstant)}) ÷ المتمم الحدي ${fmt4(d.marginalComplement)} = ${fmt4(d.b1Rounded10)} ج.م
+                    </div>
+                </div>
+
+                <div class="a4-step-card full-span">
+                    <div class="a4-card-header">
+                        <span class="a4-card-title">8. تشريح الضريبة السنوية للوعاء بعد التعلية (${fmt4(d.b1Rounded10)} ج.م)</span>
+                        <span class="a4-card-badge">${fmt4(d.newAnnualTaxGrossUp)} ج.م</span>
+                    </div>
+                    <div class="a4-slices-mini">${d.slicesListHtml}</div>
+                </div>
+
+                <div class="a4-step-card full-span">
+                    <div class="a4-card-header">
+                        <span class="a4-card-title">9. تنسيب الضريبة السنوية للمدة ومقارنتها بالضريبة السابقة</span>
+                        <span class="a4-card-badge">${fmt4(d.rawAddition)} ج.م</span>
+                    </div>
+                    <div class="a4-card-explain">
+                        ضريبة المدة بعد التعلية = (${fmt4(d.newAnnualTaxGrossUp)} × ${fmt4(d.k)}) = ${fmt4(d.newPeriodTaxGrossUp)} ج.م — ثم نطرح الضريبة السابقة (${fmt4(d.effectiveT0)} ج.م) = ${fmt4(d.rawAddition)} ج.م
+                    </div>
+                </div>
+
+                <div class="a4-step-card final-highlight">
+                    <div class="a4-card-header">
+                        <span class="a4-card-title">10. التعلية النهائية والمكافأة شاملة التعلية</span>
+                        <span class="a4-card-badge">التعلية: ${d.totalAddition.toFixed(2)} ج.م | الإجمالي: ${d.totalWithAddition.toFixed(2)} ج.م</span>
+                    </div>
+                    <div class="a4-card-explain">
+                        المكافأة الأساسية (${fmt4(d.gross)} ج.م) + التعلية النهائية (${d.totalAddition.toFixed(2)} ج.م) = ${d.totalWithAddition.toFixed(2)} ج.م
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+
+    document.getElementById('modalActionsBar').innerHTML = '';
+    showModal("عرض العينة - ورقة A4", sampleHTML);
 }
 
 let sortDirections = {};
@@ -1369,7 +2034,7 @@ function renderBatchTable(dataToRender) {
                     <thead>
                         <tr>
                             <th style="width: 80px;">رقم الصرف <span class="sort-circle-btn" onclick="sortBatchTable('payId')" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
-                            <th class="col-name-th" style="width: 120px;">اسم الموظف <span class="sort-circle-btn" onclick="sortBatchTable('name')" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
+                            <th class="col-name-th" style="width: 140px;">اسم الموظف <span class="sort-circle-btn" onclick="sortBatchTable('name')" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
                             <th style="width: 90px;">الاستحقاقات <span class="sort-circle-btn" onclick="sortBatchTable('gross')" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
                             <th style="width: 90px;">الوعاء السابق <span class="sort-circle-btn" onclick="sortBatchTable('pBase')" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
                             <th style="width: 80px;">مدة العمل <span class="sort-circle-btn" onclick="sortBatchTable('pDays')" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
@@ -1424,7 +2089,7 @@ function renderBatchTable(dataToRender) {
                 <td style="color:var(--blue-primary); font-weight:bold;">${add.toFixed(2)}</td>
                 <td style="font-weight:bold;">${totalWithAdd.toFixed(2)}</td>
                 <td><span style="${ratioStyle}" ${ratioOnClick} title="${ratioPercent > 40 ? 'اضغط لمعرفة سبب ارتفاع النسبة!' : ''}">${ratioPercent.toFixed(2)}%</span></td>
-                <td>${finalBase.toFixed(2)}</td>
+                <td>${fmt4(finalBase)}</td>
         `;
         
         for (var c = 0; c < customColumns.length; c++) {
@@ -1435,7 +2100,7 @@ function renderBatchTable(dataToRender) {
             } else {
                 valCol = getVal(emp, [src]) || 0;
             }
-            tableHTML += `<td style="font-weight:bold; color:var(--blue-primary);">${isNaN(valCol) ? valCol : parseFloat(valCol).toFixed(2)}</td>`;
+            tableHTML += `<td style="font-weight:bold; color:var(--blue-primary);">${isNaN(valCol) ? valCol : fmt4(valCol)}</td>`;
         }
         
         tableHTML += `</tr>`;
@@ -1640,6 +2305,129 @@ function cleanPhone(phone) {
     return cleaned;
 }
 
+/* الإدخال الصوتي المباشر لكل خانة (الأسماء من اليمين لليسار والأرقام من الشمال لليمين) */
+let activeVoiceRecognition = null;
+
+function convertArabicDigitsToEnglish(str) {
+    var arabicNums = '٠١٢٣٤٥٦٧٨٩';
+    var persianNums = '۰۱۲۳۴۵۶۷۸۹';
+    return str.replace(/[٠-٩]/g, function(d) {
+        return arabicNums.indexOf(d);
+    }).replace(/[۰-۹]/g, function(d) {
+        return persianNums.indexOf(d);
+    });
+}
+
+function parseSpokenNumberLTR(transcript) {
+    var text = convertArabicDigitsToEnglish(transcript.trim());
+    text = text.replace(/فاصلة|علامة عشريه|علامة عشرية|نقطة/g, '.');
+    text = text.replace(/،/g, '.');
+
+    var wordDigits = {
+        'صفر': '0', 'زيرو': '0',
+        'واحد': '1', 'واحدة': '1',
+        'اتنين': '2', 'اثنين': '2', 'اثنان': '2',
+        'تلاتة': '3', 'ثلاثة': '3', 'تلاته': '3', 'ثلاثه': '3',
+        'اربعة': '4', 'أربعة': '4', 'اربعه': '4', 'أربعه': '4',
+        'خمسة': '5', 'خمسه': '5',
+        'ستة': '6', 'سته': '6',
+        'سبعة': '7', 'سبعه': '7',
+        'تمانية': '8', 'ثمانية': '8', 'تمانيه': '8', 'ثمانيه': '8',
+        'تسعة': '9', 'تسعه': '9'
+    };
+
+    var tokens = text.split(/\s+/);
+    var built = '';
+    for (var i = 0; i < tokens.length; i++) {
+        var tok = tokens[i];
+        if (wordDigits[tok] !== undefined) {
+            built += wordDigits[tok];
+        } else {
+            var cleanedTok = tok.replace(/[^0-9.]/g, '');
+            if (cleanedTok !== '') {
+                built += cleanedTok;
+            }
+        }
+    }
+
+    if (built !== '') {
+        var dotParts = built.split('.');
+        if (dotParts.length > 2) {
+            built = dotParts[0] + '.' + dotParts.slice(1).join('');
+        }
+        return built;
+    }
+
+    return text.replace(/[^0-9.]/g, '');
+}
+
+function startVoiceInput(inputId, mode, btnElement) {
+    var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+        alert("متصفحك الحالي لا يدعم ميزة الإدخال الصوتي المباشر. برجاء استخدام متصفح Chrome أو Edge حديث.");
+        return;
+    }
+
+    if (activeVoiceRecognition) {
+        try { activeVoiceRecognition.stop(); } catch(e) {}
+        activeVoiceRecognition = null;
+    }
+
+    document.querySelectorAll('.mic-btn.recording').forEach(function(b) {
+        b.classList.remove('recording');
+    });
+
+    var inputEl = document.getElementById(inputId);
+    if (!inputEl || inputEl.readOnly) return;
+
+    var recognition = new SpeechRecognition();
+    recognition.lang = 'ar-EG';
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 1;
+    activeVoiceRecognition = recognition;
+
+    if (btnElement) btnElement.classList.add('recording');
+
+    recognition.onresult = function(event) {
+        var transcript = '';
+        for (var i = event.resultIndex; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript;
+        }
+        transcript = transcript.trim();
+        if (!transcript) return;
+
+        if (mode === 'name') {
+            var cleanedName = convertArabicDigitsToEnglish(transcript);
+            inputEl.dir = 'rtl';
+            inputEl.value = cleanedName;
+        } else {
+            var numVal = parseSpokenNumberLTR(transcript);
+            inputEl.dir = 'ltr';
+            inputEl.style.textAlign = 'right';
+            inputEl.value = numVal;
+        }
+
+        inputEl.focus();
+        inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+
+    recognition.onerror = function() {
+        if (btnElement) btnElement.classList.remove('recording');
+        activeVoiceRecognition = null;
+    };
+
+    recognition.onend = function() {
+        if (btnElement) btnElement.classList.remove('recording');
+        activeVoiceRecognition = null;
+    };
+
+    try {
+        recognition.start();
+    } catch(e) {
+        if (btnElement) btnElement.classList.remove('recording');
+    }
+}
+
 function updateContactLinks(systemNum) {
     var prefix = systemNum === 1 ? 's1_' : 's2_';
     var phoneInput = document.getElementById(prefix + 'phone').value;
@@ -1750,7 +2538,7 @@ function runBatchCalculation() {
         var effectiveDays = (prevWorkDays > 0) ? combinedDays : (workDays > 0 ? workDays : 360);
         var k = effectiveDays / 360;
         var effectiveB0 = (prevWorkDays > 0) ? ((prevPeriodNet * 360) / effectiveDays) : prevBase;
-        var effectiveT0 = (prevTax > 0) ? prevTax : ((effectiveB0 > 0) ? parseFloat((calcETATaxFromTable(effectiveB0) * k).toFixed(2)) : 0);
+        var effectiveT0 = (prevTax > 0) ? prevTax : ((effectiveB0 > 0) ? (calcETATaxFromTable(effectiveB0) * k) : 0);
 
         var totalAddition = 0;
         var totalWithAddition = gross;
@@ -1782,11 +2570,11 @@ function runBatchCalculation() {
             else { taxConstant = 0; marginalComplement = 1.00; }
 
             b1Raw = (rhsTarget - taxConstant) / marginalComplement;
-            annualBaseVal = b1Raw; // بدون تقريب في الوعاء
+            annualBaseVal = b1Raw;
 
             var newTaxBreakdownResult = generateETABreakdownHTML(b1Raw, true);
             annualTaxVal = newTaxBreakdownResult.tax;
-            combinedPeriodTaxVal = (annualTaxVal * k); // بدون تقريب في النسب
+            combinedPeriodTaxVal = (annualTaxVal * k);
             periodTaxVal = Math.max(0, combinedPeriodTaxVal - effectiveT0);
 
             totalAddition = periodTaxVal;
@@ -1797,7 +2585,7 @@ function runBatchCalculation() {
             }
         }
 
-        emp['التعلية'] = totalAddition;
+        emp['التعلية'] = parseFloat(totalAddition.toFixed(2));
         emp['المكافأة شاملة التعلية'] = totalWithAddition;
         emp['نسبة التعلية'] = ratioValue;
         emp['الوعاء السنوي النهائي'] = annualBaseVal;
@@ -1806,7 +2594,7 @@ function runBatchCalculation() {
             var src = customColumns[c].source;
             var valToAssign = 0;
             if (src === 'calc_annualTax') valToAssign = annualTaxVal;
-            else if (src === 'calc_periodTax') valToAssign = periodTaxVal;
+            else if (src === 'calc_periodTax') valToAssign = parseFloat(periodTaxVal.toFixed(2));
             else if (src === 'calc_combinedPeriodTax') valToAssign = combinedPeriodTaxVal;
             else if (src === 'calc_annualBase') valToAssign = annualBaseVal;
             else if (src === 'calc_periodNet') valToAssign = periodNet;
@@ -1847,6 +2635,22 @@ function getVal(emp, keys) {
         }
     }
     return "";
+}
+
+function isEmployeeDisability(emp) {
+    var taxTrVal = getVal(emp, [
+        'المعاملة الضريبية', 'معاملة ضريبية', 'الحالة الضريبية', 'TaxTreatment',
+        'الاعاقة', 'الإعاقة', 'ذوي الاعاقة', 'ذوي الإعاقة', 'ذوى الاعاقة', 'ذوى الإعاقة',
+        'الحالة', 'حالة الإعاقة', 'حالة الاعاقة', 'نوع الإعاقة', 'نوع الاعاقة', 'Disability'
+    ]);
+    if (taxTrVal === true || taxTrVal === 1 || taxTrVal === "1" || taxTrVal === "نعم") {
+        return true;
+    }
+    var normTr = normalizeArabic(taxTrVal);
+    if (!normTr || normTr.includes("بدون") || normTr.includes("لا يوجد") || normTr.includes("عادي") || normTr.includes("سليم") || normTr === "0" || normTr === "لا") {
+        return false;
+    }
+    return normTr.includes('ذوي') || normTr.includes('ذوى') || normTr.includes('زوي') || normTr.includes('اعاقه') || normTr.includes('معاق');
 }
 
 function filterCustomDropdown(systemNum) {
@@ -2059,9 +2863,8 @@ function fillEmployeeData(matchedEmp, systemNum) {
     var rawPhone = getVal(matchedEmp, ['رقم التليفون', 'رقم الهاتف', 'الهاتف', 'التليفون', 'Phone', 'Mobile']);
     var phoneVal = cleanPhone(rawPhone);
     
-    var taxTrVal = getVal(matchedEmp, ['المعاملة الضريبية', 'معاملة ضريبية', 'الحالة الضريبية', 'TaxTreatment', 'الاعاقة', 'الإعاقة', 'ذوي الاعاقة', 'ذوي الإعاقة', 'الحالة']);
-    var normTr = normalizeArabic(taxTrVal);
-    var isDisability = normTr.includes('ذوي إعاقة') || normTr.includes('ذوي') || normTr.includes('ذوى إعاقة') || normTr.includes('زوي اعاقه') || normTr.includes('ذوي اعاقه');
+    var isDisability = isEmployeeDisability(matchedEmp);
+    var empDisEx = parseFloat(getVal(matchedEmp, ['إعفاء الإعاقة', 'اعفاء الاعاقة', 'DisabilityEx'])) || 0;
 
     var grossVal = getVal(matchedEmp, ['إجمالي الاستحقاقات', 'الاستحقاقات', 'Gross', 'المكافأة']);
     var allowVal = parseFloat(getVal(matchedEmp, ['العلاوة المنضمة', 'علاوة', 'Allowance'])) || 0;
@@ -2090,6 +2893,11 @@ function fillEmployeeData(matchedEmp, systemNum) {
     }
 
     if (systemNum === 1) {
+        if (isDisability) {
+            document.getElementById('s1_disabilityEx').value = empDisEx > 0 ? empDisEx : "833.33";
+        } else {
+            document.getElementById('s1_disabilityEx').value = "0";
+        }
         toggleDisabilityField();
         document.getElementById('grossSalary').value = grossVal;
         document.getElementById('allowance').value = allowVal;
@@ -2127,8 +2935,11 @@ function saveCurrentEmployeeData(systemNum) {
     emp['رقم الصرف'] = document.getElementById(prefix + 'payId').value;
     emp['الرقم القومي'] = document.getElementById(prefix + 'natId').value;
     emp['رقم التليفون'] = document.getElementById(prefix + 'phone').value;
+    var isDis = document.getElementById(prefix + 'opt_disability').checked;
+    emp['المعاملة الضريبية'] = isDis ? "ذوي إعاقة" : "بدون إعاقة";
 
     if (systemNum === 1) {
+        emp['إعفاء الإعاقة'] = document.getElementById('s1_disabilityEx').value;
         emp['إجمالي الاستحقاقات'] = document.getElementById('grossSalary').value;
         emp['العلاوة المنضمة'] = document.getElementById('allowance').value;
         emp['التأمينات الاجتماعية'] = document.getElementById('insurance').value;
@@ -2136,6 +2947,7 @@ function saveCurrentEmployeeData(systemNum) {
         emp['الصناديق الخاصة'] = document.getElementById('funds').value;
         emp['الأرباح'] = document.getElementById('otherExemption').value;
     } else {
+        emp['إعفاء الإعاقة'] = document.getElementById('s2_disabilityEx').value;
         emp['إجمالي الاستحقاقات'] = document.getElementById('s2_gross').value;
         emp['التأمينات الاجتماعية'] = document.getElementById('s2_insurance').value;
         emp['قسط مدة سابقة'] = document.getElementById('s2_prevLoan').value;
@@ -2186,10 +2998,10 @@ function updatePersonalEx() {
     var workDays = (daysField === "") ? 0 : parseFloat(daysField);
     
     var calculatedEx = (1666.67 / 30) * workDays;
-    document.getElementById('s2_personalEx').value = calculatedEx.toFixed(2);
+    document.getElementById('s2_personalEx').value = calculatedEx;
     
     var calculatedAllowance = (currentRawAllowance / 30) * workDays;
-    document.getElementById('s2_allowance').value = calculatedAllowance.toFixed(2);
+    document.getElementById('s2_allowance').value = calculatedAllowance;
 
     var isDisabilityChecked = document.getElementById('s2_opt_disability').checked;
     var disGroup = document.getElementById('disabilityGroup');
@@ -2200,7 +3012,7 @@ function updatePersonalEx() {
         if (calculatedDisability > 833.33) {
             calculatedDisability = 833.33;
         }
-        document.getElementById('s2_disabilityEx').value = calculatedDisability.toFixed(2);
+        document.getElementById('s2_disabilityEx').value = calculatedDisability;
     } else {
         disGroup.style.display = 'none';
         document.getElementById('s2_disabilityEx').value = "0";
@@ -2215,7 +3027,7 @@ function updateDisabilityEx() {
         if (calculatedDisability > 833.33) {
             calculatedDisability = 833.33;
         }
-        document.getElementById('s2_disabilityEx').value = calculatedDisability.toFixed(2);
+        document.getElementById('s2_disabilityEx').value = calculatedDisability;
     } else {
         document.getElementById('s2_disabilityEx').value = "0";
     }
@@ -2244,6 +3056,7 @@ function resetSystem(sysNum) {
     } else {
         currentRawAllowance = 0;
         s2_employeeSelected = false;
+        lastSampleCalculationData = null;
         
         document.getElementById('s2_empName').value = "";
         document.getElementById('s2_payId').value = "";
@@ -2365,140 +3178,140 @@ function generateETABreakdownHTML(baseAmount, isSubItem) {
     if (baseAmount <= 0) {
         return {
             tax: 0,
-            html: "<div class='" + itemClass + "'><span>لا يوجد وعاء خاضع للضريبة.</span><span>0.00 ج.م</span></div>"
+            html: "<div class='" + itemClass + "'><span>لا يوجد وعاء خاضع للضريبة.</span><span>0 ج.م</span></div>"
         };
     }
 
     if (baseAmount <= 600000) {
         var rem = baseAmount;
         var b0 = Math.min(rem, 40000);
-        html += "<div class='" + itemClass + "'><span>الشريحة الأولى (" + b0.toFixed(2) + " × 0% معفاة)</span><span>0.00 ج.م</span></div>";
+        html += "<div class='" + itemClass + "'><span>الشريحة الأولى (" + fmt4(b0) + " × 0% معفاة)</span><span>0 ج.م</span></div>";
         rem -= b0;
 
         if (rem > 0) {
             var b1 = Math.min(rem, 15000);
             var t1 = b1 * 0.10; annualTax += t1;
-            html += "<div class='" + itemClass + "'><span>الشريحة الثانية (" + b1.toFixed(2) + " × 10%)</span><span>" + t1.toFixed(2) + " ج.م</span></div>";
+            html += "<div class='" + itemClass + "'><span>الشريحة الثانية (" + fmt4(b1) + " × 10%)</span><span>" + fmt4(t1) + " ج.م</span></div>";
             rem -= b1;
         }
         if (rem > 0) {
             var b2 = Math.min(rem, 15000);
             var t2 = b2 * 0.15; annualTax += t2;
-            html += "<div class='" + itemClass + "'><span>الشريحة الثالثة (" + b2.toFixed(2) + " × 15%)</span><span>" + t2.toFixed(2) + " ج.م</span></div>";
+            html += "<div class='" + itemClass + "'><span>الشريحة الثالثة (" + fmt4(b2) + " × 15%)</span><span>" + fmt4(t2) + " ج.م</span></div>";
             rem -= b2;
         }
         if (rem > 0) {
             var b3 = Math.min(rem, 130000);
             var t3 = b3 * 0.20; annualTax += t3;
-            html += "<div class='" + itemClass + "'><span>الشريحة الرابعة (" + b3.toFixed(2) + " × 20%)</span><span>" + t3.toFixed(2) + " ج.م</span></div>";
+            html += "<div class='" + itemClass + "'><span>الشريحة الرابعة (" + fmt4(b3) + " × 20%)</span><span>" + fmt4(t3) + " ج.م</span></div>";
             rem -= b3;
         }
         if (rem > 0) {
             var b4 = Math.min(rem, 200000);
             var t4 = b4 * 0.225; annualTax += t4;
-            html += "<div class='" + itemClass + "'><span>الشريحة الخامسة (" + b4.toFixed(2) + " × 22.5%)</span><span>" + t4.toFixed(2) + " ج.م</span></div>";
+            html += "<div class='" + itemClass + "'><span>الشريحة الخامسة (" + fmt4(b4) + " × 22.5%)</span><span>" + fmt4(t4) + " ج.م</span></div>";
             rem -= b4;
         }
         if (rem > 0) {
             var t5 = rem * 0.25; annualTax += t5;
-            html += "<div class='" + itemClass + "'><span>الشريحة السادسة (" + rem.toFixed(2) + " × 25%)</span><span>" + t5.toFixed(2) + " ج.م</span></div>";
+            html += "<div class='" + itemClass + "'><span>الشريحة السادسة (" + fmt4(rem) + " × 25%)</span><span>" + fmt4(t5) + " ج.م</span></div>";
         }
     } else if (baseAmount > 600000 && baseAmount <= 700000) {
         var rem = baseAmount;
         var b1 = Math.min(rem, 55000);
         var t1 = b1 * 0.10; annualTax += t1;
-        html += "<div class='" + itemClass + "'><span>الشريحة الأولى (" + b1.toFixed(2) + " × 10%)</span><span>" + t1.toFixed(2) + " ج.م</span></div>";
+        html += "<div class='" + itemClass + "'><span>الشريحة الأولى (" + fmt4(b1) + " × 10%)</span><span>" + fmt4(t1) + " ج.م</span></div>";
         rem -= b1;
 
         if (rem > 0) {
             var b2 = Math.min(rem, 15000);
             var t2 = b2 * 0.15; annualTax += t2;
-            html += "<div class='" + itemClass + "'><span>الشريحة الثانية (" + b2.toFixed(2) + " × 15%)</span><span>" + t2.toFixed(2) + " ج.م</span></div>";
+            html += "<div class='" + itemClass + "'><span>الشريحة الثانية (" + fmt4(b2) + " × 15%)</span><span>" + fmt4(t2) + " ج.م</span></div>";
             rem -= b2;
         }
         if (rem > 0) {
             var b3 = Math.min(rem, 130000);
             var t3 = b3 * 0.20; annualTax += t3;
-            html += "<div class='" + itemClass + "'><span>الشريحة الثالثة (" + b3.toFixed(2) + " × 20%)</span><span>" + t3.toFixed(2) + " ج.م</span></div>";
+            html += "<div class='" + itemClass + "'><span>الشريحة الثالثة (" + fmt4(b3) + " × 20%)</span><span>" + fmt4(t3) + " ج.م</span></div>";
             rem -= b3;
         }
         if (rem > 0) {
             var b4 = Math.min(rem, 200000);
             var t4 = b4 * 0.225; annualTax += t4;
-            html += "<div class='" + itemClass + "'><span>الشريحة الرابعة (" + b4.toFixed(2) + " × 22.5%)</span><span>" + t4.toFixed(2) + " ج.م</span></div>";
+            html += "<div class='" + itemClass + "'><span>الشريحة الرابعة (" + fmt4(b4) + " × 22.5%)</span><span>" + fmt4(t4) + " ج.م</span></div>";
             rem -= b4;
         }
         if (rem > 0) {
             var t5 = rem * 0.25; annualTax += t5;
-            html += "<div class='" + itemClass + "'><span>الشريحة الخامسة (" + rem.toFixed(2) + " × 25%)</span><span>" + t5.toFixed(2) + " ج.م</span></div>";
+            html += "<div class='" + itemClass + "'><span>الشريحة الخامسة (" + fmt4(rem) + " × 25%)</span><span>" + fmt4(t5) + " ج.م</span></div>";
         }
     } else if (baseAmount > 700000 && baseAmount <= 800000) {
         var rem = baseAmount;
         var b2 = Math.min(rem, 70000);
         var t2 = b2 * 0.15; annualTax += t2;
-        html += "<div class='" + itemClass + "'><span>الشريحة الأولى (" + b2.toFixed(2) + " × 15%)</span><span>" + t2.toFixed(2) + " ج.م</span></div>";
+        html += "<div class='" + itemClass + "'><span>الشريحة الأولى (" + fmt4(b2) + " × 15%)</span><span>" + fmt4(t2) + " ج.م</span></div>";
         rem -= b2;
 
         if (rem > 0) {
             var b3 = Math.min(rem, 130000);
             var t3 = b3 * 0.20; annualTax += t3;
-            html += "<div class='" + itemClass + "'><span>الشريحة الثانية (" + b3.toFixed(2) + " × 20%)</span><span>" + t3.toFixed(2) + " ج.م</span></div>";
+            html += "<div class='" + itemClass + "'><span>الشريحة الثانية (" + fmt4(b3) + " × 20%)</span><span>" + fmt4(t3) + " ج.م</span></div>";
             rem -= b3;
         }
         if (rem > 0) {
             var b4 = Math.min(rem, 200000);
             var t4 = b4 * 0.225; annualTax += t4;
-            html += "<div class='" + itemClass + "'><span>الشريحة الثالثة (" + b4.toFixed(2) + " × 22.5%)</span><span>" + t4.toFixed(2) + " ج.م</span></div>";
+            html += "<div class='" + itemClass + "'><span>الشريحة الثالثة (" + fmt4(b4) + " × 22.5%)</span><span>" + fmt4(t4) + " ج.م</span></div>";
             rem -= b4;
         }
         if (rem > 0) {
             var t5 = rem * 0.25; annualTax += t5;
-            html += "<div class='" + itemClass + "'><span>الشريحة الرابعة (" + rem.toFixed(2) + " × 25%)</span><span>" + t5.toFixed(2) + " ج.م</span></div>";
+            html += "<div class='" + itemClass + "'><span>الشريحة الرابعة (" + fmt4(rem) + " × 25%)</span><span>" + fmt4(t5) + " ج.م</span></div>";
         }
     } else if (baseAmount > 800000 && baseAmount <= 900000) {
         var rem = baseAmount;
         var b3 = Math.min(rem, 200000);
         var t3 = b3 * 0.20; annualTax += t3;
-        html += "<div class='" + itemClass + "'><span>الشريحة الأولى (" + b3.toFixed(2) + " × 20%)</span><span>" + t3.toFixed(2) + " ج.م</span></div>";
+        html += "<div class='" + itemClass + "'><span>الشريحة الأولى (" + fmt4(b3) + " × 20%)</span><span>" + fmt4(t3) + " ج.م</span></div>";
         rem -= b3;
 
         if (rem > 0) {
             var b4 = Math.min(rem, 200000);
             var t4 = b4 * 0.225; annualTax += t4;
-            html += "<div class='" + itemClass + "'><span>الشريحة الثانية (" + b4.toFixed(2) + " × 22.5%)</span><span>" + t4.toFixed(2) + " ج.م</span></div>";
+            html += "<div class='" + itemClass + "'><span>الشريحة الثانية (" + fmt4(b4) + " × 22.5%)</span><span>" + fmt4(t4) + " ج.م</span></div>";
             rem -= b4;
         }
         if (rem > 0) {
             var t5 = rem * 0.25; annualTax += t5;
-            html += "<div class='" + itemClass + "'><span>الشريحة الثالثة (" + rem.toFixed(2) + " × 25%)</span><span>" + t5.toFixed(2) + " ج.م</span></div>";
+            html += "<div class='" + itemClass + "'><span>الشريحة الثالثة (" + fmt4(rem) + " × 25%)</span><span>" + fmt4(t5) + " ج.م</span></div>";
         }
     } else if (baseAmount > 900000 && baseAmount <= 1200000) {
         var rem = baseAmount;
         var b4 = Math.min(rem, 400000);
         var t4 = b4 * 0.225; annualTax += t4;
-        html += "<div class='" + itemClass + "'><span>الشريحة الأولى (" + b4.toFixed(2) + " × 22.5%)</span><span>" + t4.toFixed(2) + " ج.م</span></div>";
+        html += "<div class='" + itemClass + "'><span>الشريحة الأولى (" + fmt4(b4) + " × 22.5%)</span><span>" + fmt4(t4) + " ج.م</span></div>";
         rem -= b4;
 
         if (rem > 0) {
             var b5 = Math.min(rem, 800000);
             var t5 = b5 * 0.25; annualTax += t5;
-            html += "<div class='" + itemClass + "'><span>الشريحة الثانية (" + b5.toFixed(2) + " × 25%)</span><span>" + t5.toFixed(2) + " ج.م</span></div>";
+            html += "<div class='" + itemClass + "'><span>الشريحة الثانية (" + fmt4(b5) + " × 25%)</span><span>" + fmt4(t5) + " ج.م</span></div>";
             rem -= b5;
         }
         if (rem > 0) {
             var t6 = rem * 0.275; annualTax += t6;
-            html += "<div class='" + itemClass + "'><span>الشريحة الثالثة (" + rem.toFixed(2) + " × 27.5%)</span><span>" + t6.toFixed(2) + " ج.م</span></div>";
+            html += "<div class='" + itemClass + "'><span>الشريحة الثالثة (" + fmt4(rem) + " × 27.5%)</span><span>" + fmt4(t6) + " ج.م</span></div>";
         }
     } else {
         var rem = baseAmount;
         var b5 = Math.min(rem, 1200000);
         var t5 = b5 * 0.25; annualTax += t5;
-        html += "<div class='" + itemClass + "'><span>الشريحة الأولى (" + b5.toFixed(2) + " × 25%)</span><span>" + t5.toFixed(2) + " ج.م</span></div>";
+        html += "<div class='" + itemClass + "'><span>الشريحة الأولى (" + fmt4(b5) + " × 25%)</span><span>" + fmt4(t5) + " ج.م</span></div>";
         rem -= b5;
 
         if (rem > 0) {
             var t6 = rem * 0.275; annualTax += t6;
-            html += "<div class='" + itemClass + "'><span>الشريحة الثانية الكبرى (" + rem.toFixed(2) + " × 27.5%)</span><span>" + t6.toFixed(2) + " ج.م</span></div>";
+            html += "<div class='" + itemClass + "'><span>الشريحة الثانية الكبرى (" + fmt4(rem) + " × 27.5%)</span><span>" + fmt4(t6) + " ج.م</span></div>";
         }
     }
 
@@ -2506,7 +3319,7 @@ function generateETABreakdownHTML(baseAmount, isSubItem) {
 }
 
 function calcETATaxFromTable(rawAnnualIncome) {
-    var inc = rawAnnualIncome; // بدون تقريب لأقرب عشرة جنيهات
+    var inc = rawAnnualIncome;
     return generateETABreakdownHTML(inc, false).tax;
 }
 
@@ -2591,64 +3404,138 @@ function calculateTaxETA() {
     var effectiveDays = (prevWorkDays > 0) ? combinedDays : (workDays > 0 ? workDays : 360);
     var k = effectiveDays / 360;
     var effectiveB0 = (prevWorkDays > 0) ? ((prevPeriodNet * 360) / effectiveDays) : prevBase;
-    var effectiveT0 = (prevTax > 0) ? prevTax : ((effectiveB0 > 0) ? parseFloat((calcETATaxFromTable(effectiveB0) * k).toFixed(2)) : 0);
+    var effectiveT0 = (prevTax > 0) ? prevTax : ((effectiveB0 > 0) ? (calcETATaxFromTable(effectiveB0) * k) : 0);
+
+    var annualizedNetBonus = 0;
+    var annualizedPrevTax = 0;
+    var rhsTarget = 0;
+    var taxConstant = 0;
+    var marginalComplement = 1;
+    var bracketLabel = "";
+    var b1Rounded10 = 0;
+    var newAnnualTaxGrossUp = 0;
+    var newPeriodTaxGrossUp = 0;
+    var rawAddition = 0;
+    var newTaxBreakdownResult = { tax: 0, html: "" };
 
     if (periodNet > 0 && k > 0) {
-        var annualizedNetBonus = periodNet / k;
-        var annualizedPrevTax = effectiveT0 / k;
-        var rhsTarget = effectiveB0 + annualizedNetBonus - annualizedPrevTax;
+        annualizedNetBonus = periodNet / k;
+        annualizedPrevTax = effectiveT0 / k;
+        rhsTarget = effectiveB0 + annualizedNetBonus - annualizedPrevTax;
 
-        var taxConstant = 0;
-        var marginalComplement = 1;
-
-        if (rhsTarget > 900000) { taxConstant = 30000; marginalComplement = 0.725; }
-        else if (rhsTarget > 685000) { taxConstant = 10000; marginalComplement = 0.75; }
-        else if (rhsTarget > 615000) { taxConstant = 15000; marginalComplement = 0.75; }
-        else if (rhsTarget > 543500) { taxConstant = 18500; marginalComplement = 0.75; }
-        else if (rhsTarget > 471250) { taxConstant = 21250; marginalComplement = 0.75; }
-        else if (rhsTarget > 325250) { taxConstant = 25250; marginalComplement = 0.75; }
-        else if (rhsTarget > 170250) { taxConstant = 15250; marginalComplement = 0.775; }
-        else if (rhsTarget > 66250) { taxConstant = 10250; marginalComplement = 0.80; }
-        else if (rhsTarget > 53500) { taxConstant = 6750; marginalComplement = 0.85; }
-        else if (rhsTarget > 40000) { taxConstant = 4000; marginalComplement = 0.90; }
-        else { taxConstant = 0; marginalComplement = 1.00; }
+        if (rhsTarget > 900000) {
+            taxConstant = 30000; marginalComplement = 0.725;
+            bracketLabel = "أكثر من 1,200,000 ج (الثابت = 30,000 | المتمم = 0.725)";
+        } else if (rhsTarget > 685000) {
+            taxConstant = 10000; marginalComplement = 0.75;
+            bracketLabel = "من 900,000 إلى 1,200,000 ج (الثابت = 10,000 | المتمم = 0.75)";
+        } else if (rhsTarget > 615000) {
+            taxConstant = 15000; marginalComplement = 0.75;
+            bracketLabel = "من 800,000 إلى 900,000 ج (الثابت = 15,000 | المتمم = 0.75)";
+        } else if (rhsTarget > 543500) {
+            taxConstant = 18500; marginalComplement = 0.75;
+            bracketLabel = "من 700,000 إلى 800,000 ج (الثابت = 18,500 | المتمم = 0.75)";
+        } else if (rhsTarget > 471250) {
+            taxConstant = 21250; marginalComplement = 0.75;
+            bracketLabel = "من 600,000 إلى 700,000 ج (الثابت = 21,250 | المتمم = 0.75)";
+        } else if (rhsTarget > 325250) {
+            taxConstant = 25250; marginalComplement = 0.75;
+            bracketLabel = "حتى 600,000 ج - شريحة 25% (الثابت = 25,250 | المتمم = 0.75)";
+        } else if (rhsTarget > 170250) {
+            taxConstant = 15250; marginalComplement = 0.775;
+            bracketLabel = "حتى 600,000 ج - شريحة 22.5% (الثابت = 15,250 | المتمم = 0.775)";
+        } else if (rhsTarget > 66250) {
+            taxConstant = 10250; marginalComplement = 0.80;
+            bracketLabel = "حتى 600,000 ج - شريحة 20% (الثابت = 10,250 | المتمم = 0.80)";
+        } else if (rhsTarget > 53500) {
+            taxConstant = 6750; marginalComplement = 0.85;
+            bracketLabel = "حتى 600,000 ج - شريحة 15% (الثابت = 6,750 | المتمم = 0.85)";
+        } else if (rhsTarget > 40000) {
+            taxConstant = 4000; marginalComplement = 0.90;
+            bracketLabel = "حتى 600,000 ج - شريحة 10% (الثابت = 4,000 | المتمم = 0.90)";
+        } else {
+            taxConstant = 0; marginalComplement = 1.00;
+            bracketLabel = "حتى 40,000 ج - معفاة 0% (الثابت = 0 | المتمم = 1.00)";
+        }
 
         var b1Raw = (rhsTarget - taxConstant) / marginalComplement;
-        var b1Rounded10 = b1Raw; // بدون تقريب لأقرب 10
+        b1Rounded10 = b1Raw;
         
-        var newTaxBreakdownResult = generateETABreakdownHTML(b1Rounded10, true);
-        var newAnnualTaxGrossUp = newTaxBreakdownResult.tax;
-        var newPeriodTaxGrossUp = (newAnnualTaxGrossUp * k);
+        newTaxBreakdownResult = generateETABreakdownHTML(b1Rounded10, true);
+        newAnnualTaxGrossUp = newTaxBreakdownResult.tax;
+        newPeriodTaxGrossUp = (newAnnualTaxGrossUp * k);
 
-        totalAddition = Math.max(0, newPeriodTaxGrossUp - effectiveT0);
+        rawAddition = Math.max(0, newPeriodTaxGrossUp - effectiveT0);
+        totalAddition = parseFloat(rawAddition.toFixed(2));
         totalWithAddition = (gross + totalAddition);
 
-        additionHtml += "<div class='breakdown-item'><span>1. إجمالي الوعاء السابق المجمع:</span><span>" + effectiveB0.toFixed(2) + " ج.م</span></div>";
-        additionHtml += "<div class='breakdown-item'><span>2. الضريبة السابقة المنسبة ومعامل المدة:</span><span>" + effectiveT0.toFixed(2) + " ج.م</span></div>";
-        additionHtml += "<div class='breakdown-item'><span>3. صافي المكافأة الحالية المنسب سنوياً:</span><span>" + annualizedNetBonus.toFixed(2) + " ج.م</span></div>";
-        additionHtml += "<div class='breakdown-item'><span>4. الوعاء الصافي السنوي المستهدف:</span><span>" + rhsTarget.toFixed(2) + " ج.م</span></div>";
-        additionHtml += "<div class='breakdown-item'><span>5. الوعاء السنوي النهائي (بدون تقريب):</span><span>" + b1Rounded10.toFixed(2) + " ج.م</span></div>";
-        additionHtml += "<div class='breakdown-item'><span>6. ضريبة المكافأة المستقطعة (التعلية النهائية):</span><span>" + totalAddition.toFixed(2) + " ج.م</span></div>";
+        additionHtml += "<div class='breakdown-item'><span>1. إجمالي الوعاء السابق المجمع:</span><span>" + fmt4(effectiveB0) + " ج.م</span></div>";
+        additionHtml += "<div class='breakdown-item'><span>2. الضريبة السابقة المنسبة ومعامل المدة:</span><span>" + fmt4(effectiveT0) + " ج.م</span></div>";
+        additionHtml += "<div class='breakdown-item'><span>3. صافي المكافأة الحالية المنسب سنوياً (" + fmt4(periodNet) + " ÷ " + fmt4(k) + "):</span><span>" + fmt4(annualizedNetBonus) + " ج.م</span></div>";
+        additionHtml += "<div class='breakdown-item'><span>4. الوعاء السنوي المستهدف (الوعاء السابق + المكافأة السنوية - الضريبة السابقة السنوية):</span><span>" + fmt4(rhsTarget) + " ج.م</span></div>";
+        additionHtml += "<div class='breakdown-item'><span>5. اختيار الفئة الضريبية للوعاء المستهدف:</span><span>" + bracketLabel + "</span></div>";
+        additionHtml += "<div class='breakdown-item'><span>6. معادلة التعلية الجبرية ((" + fmt4(rhsTarget) + " - " + fmt4(taxConstant) + ") ÷ " + fmt4(marginalComplement) + ") = الوعاء السنوي النهائي:</span><span>" + fmt4(b1Rounded10) + " ج.م</span></div>";
+        additionHtml += "<div class='step-header-item'><span>7. تشريح الضريبة السنوية الخاصة بالوعاء بعد التعلية:</span><span>" + fmt4(newAnnualTaxGrossUp) + " ج.م</span></div>";
+        additionHtml += newTaxBreakdownResult.html;
+        additionHtml += "<div class='breakdown-item'><span>8. تنسيب الضريبة السنوية للمدة (" + fmt4(newAnnualTaxGrossUp) + " × " + fmt4(k) + "):</span><span>" + fmt4(newPeriodTaxGrossUp) + " ج.م</span></div>";
+        additionHtml += "<div class='breakdown-item'><span>9. مقارنة بالضريبة السابقة (" + fmt4(newPeriodTaxGrossUp) + " - " + fmt4(effectiveT0) + ") = التعلية النهائية:</span><span>" + totalAddition.toFixed(2) + " ج.م</span></div>";
     } else {
         additionHtml = "<div class='breakdown-item'><span>لا يوجد صافي مكافأة خاضع للتعلية.</span><span>0.00 ج.م</span></div>";
     }
 
-    document.getElementById('s2_resGross').innerText = gross.toFixed(2) + " ج.م";
-    document.getElementById('s2_resNetBeforeFunds').innerText = netBeforeFunds.toFixed(2) + " ج.م";
-    document.getElementById('s2_resFinalFunds').innerText = funds.toFixed(2) + " ج.م";
-    document.getElementById('s2_resExemptions').innerText = totalExemptionsPeriod.toFixed(2) + " ج.م";
-    document.getElementById('s2_resPeriodNet').innerText = periodNet.toFixed(2) + " ج.م";
-    document.getElementById('s2_resPrevNet').innerText = prevPeriodNet.toFixed(2) + " ج.م";
-    document.getElementById('s2_resTotalDays').innerText = combinedDays + " يوم";
-    document.getElementById('s2_resAnnualBase').innerText = annualBase.toFixed(2) + " ج.م";
+    lastSampleCalculationData = {
+        empName: document.getElementById('s2_empName').value.trim(),
+        payId: document.getElementById('s2_payId').value.trim(),
+        prevBase: prevBase,
+        prevTax: prevTax,
+        prevWorkDays: prevWorkDays,
+        gross: gross,
+        workDays: workDays,
+        allowance: allowance,
+        insurance: insurance,
+        personalEx: personalEx,
+        disabilityEx: disabilityEx,
+        prevLoan: prevLoan,
+        profits: profits,
+        funds: funds,
+        totalExemptionsPeriod: totalExemptionsPeriod,
+        periodNet: periodNet,
+        prevPeriodNet: prevPeriodNet,
+        effectiveDays: effectiveDays,
+        k: k,
+        effectiveB0: effectiveB0,
+        effectiveT0: effectiveT0,
+        annualizedNetBonus: annualizedNetBonus,
+        annualizedPrevTax: annualizedPrevTax,
+        rhsTarget: rhsTarget,
+        bracketLabel: bracketLabel,
+        taxConstant: taxConstant,
+        marginalComplement: marginalComplement,
+        b1Rounded10: b1Rounded10,
+        slicesListHtml: newTaxBreakdownResult.html,
+        newAnnualTaxGrossUp: newAnnualTaxGrossUp,
+        newPeriodTaxGrossUp: newPeriodTaxGrossUp,
+        rawAddition: rawAddition,
+        totalAddition: totalAddition,
+        totalWithAddition: totalWithAddition
+    };
+
+    document.getElementById('s2_resGross').innerText = fmt4(gross) + " ج.م";
+    document.getElementById('s2_resNetBeforeFunds').innerText = fmt4(netBeforeFunds) + " ج.م";
+    document.getElementById('s2_resFinalFunds').innerText = fmt4(funds) + " ج.م";
+    document.getElementById('s2_resExemptions').innerText = fmt4(totalExemptionsPeriod) + " ج.م";
+    document.getElementById('s2_resPeriodNet').innerText = fmt4(periodNet) + " ج.م";
+    document.getElementById('s2_resPrevNet').innerText = fmt4(prevPeriodNet) + " ج.م";
+    document.getElementById('s2_resTotalDays').innerText = fmt4(combinedDays) + " يوم";
+    document.getElementById('s2_resAnnualBase').innerText = fmt4(annualBase) + " ج.م";
     document.getElementById('s2_breakdown').innerHTML = html;
-    document.getElementById('s2_annualTax').innerText = annualTax.toFixed(2) + " ج.م";
-    document.getElementById('s2_combinedPeriodTax').innerText = combinedPeriodTax.toFixed(2) + " ج.م";
+    document.getElementById('s2_annualTax').innerText = fmt4(annualTax) + " ج.م";
+    document.getElementById('s2_combinedPeriodTax').innerText = fmt4(combinedPeriodTax) + " ج.م";
     document.getElementById('s2_periodTax').innerText = periodTax.toFixed(2) + " ج.م";
     
     document.getElementById('s2_additionBreakdown').innerHTML = additionHtml;
     document.getElementById('s2_additionAmount').innerText = totalAddition.toFixed(2) + " ج.م";
-    document.getElementById('s2_totalWithAddition').innerText = totalWithAddition.toFixed(2) + " ج.م";
+    document.getElementById('s2_totalWithAddition').innerText = fmt4(totalWithAddition) + " ج.م";
 
     var resultsBoxETA = document.getElementById('s2_resultsBox');
     resultsBoxETA.style.display = 'block';
