@@ -6,7 +6,7 @@
     <title>حساب ضريبة المرتبات - شركة الدلتا للسكر</title>
     <!-- مكتبة قراءة وكتابة ملفات الإكسيل SheetJS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <!-- مكتبة html2canvas لتحويل الجداول إلى صور كاملة -->
+    <!-- مكتبة html2canvas لتحويل الجداول إلى صور كاملة عالية الجودة -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         :root {
@@ -246,6 +246,23 @@
         .image-upload-container .plus-icon {
             font-size: 1.5rem; color: var(--blue-primary); font-weight: bold; line-height: 1;
         }
+
+        .delete-excel-btn {
+            width: 45px;
+            height: 45px;
+            border: 2px solid #dc2626;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background: #fef2f2;
+            color: #dc2626;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.15);
+            font-size: 1.2rem;
+        }
+        .delete-excel-btn:hover { transform: scale(1.06); background: #dc2626; color: #ffffff; }
 
         .gear-btn {
             width: 45px; height: 45px; border: 2px solid var(--blue-primary); border-radius: 50%;
@@ -550,6 +567,7 @@
             border-radius: 4px;
             white-space: normal;
             word-break: break-word;
+            overflow-wrap: anywhere;
         }
 
         /* تنسيق ورقة A4 لعرض العينة بشكل مضغوط وشيك ومتناسق */
@@ -744,6 +762,17 @@
                 border: none;
                 padding: 4mm;
             }
+            #captureTaxTableArea {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100% !important;
+                max-width: 100% !important;
+                box-shadow: none !important;
+                border: none !important;
+                padding: 3mm !important;
+            }
+            .frame-resize-handle { display: none !important; }
             .a4-cards-grid { grid-template-columns: repeat(2, 1fr) !important; }
             .no-print-icon { display: none !important; }
         }
@@ -774,28 +803,102 @@
         .tax-table-container th, .tax-table-container td { border: 1px solid var(--gray-border); padding: 8px 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; position: relative; }
         .tax-table-container th { background: var(--blue-primary); color: #ffffff; font-weight: 700; user-select: none; }
 
-        /* جداول القوانين والثوابت المخصصة لطباعة A4 وتوسيع وتضييق الأعمدة مع التفاف النص */
+        /* جداول القوانين والثوابت المخصصة للتحكم في كل ضلع وملاءمة البيانات داخل الجدول */
         .printable-law-frame {
+            position: relative;
             background: var(--card-bg);
             border: 2px solid var(--blue-border);
             border-radius: 12px;
-            padding: 12px;
-            transform-origin: top center;
-            transition: transform 0.2s ease, width 0.2s ease;
+            padding: 14px;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow: visible;
+        }
+        .printable-law-frame .tax-table-container {
+            max-height: none;
+            overflow-x: auto;
+            overflow-y: visible;
+        }
+        .printable-law-frame table {
+            width: 100% !important;
+            min-width: 0 !important;
+            table-layout: auto !important;
         }
         .printable-law-frame.wrap-mode th,
         .printable-law-frame.wrap-mode td {
             white-space: normal !important;
             overflow: visible !important;
             text-overflow: clip !important;
-            word-break: break-word;
-            line-height: 1.45;
-            vertical-align: middle;
+            word-break: break-word !important;
+            overflow-wrap: anywhere !important;
+            line-height: 1.45 !important;
+            vertical-align: middle !important;
+            min-width: 0 !important;
+            padding: 7px 6px !important;
         }
         .printable-law-frame.a4-print-ready {
             max-width: 210mm;
-            margin: 0 auto;
         }
+
+        /* مقابض التحكم في كل ضلع وزاوية من أضلاع الإطار */
+        .frame-resize-handle {
+            position: absolute;
+            z-index: 25;
+            user-select: none;
+            touch-action: none;
+        }
+        .frame-resize-right {
+            top: 10px;
+            bottom: 10px;
+            left: -4px;
+            width: 8px;
+            cursor: ew-resize;
+        }
+        .frame-resize-left {
+            top: 10px;
+            bottom: 10px;
+            right: -4px;
+            width: 8px;
+            cursor: ew-resize;
+        }
+        .frame-resize-bottom {
+            left: 10px;
+            right: 10px;
+            bottom: -4px;
+            height: 8px;
+            cursor: ns-resize;
+        }
+        .frame-resize-top {
+            left: 10px;
+            right: 10px;
+            top: -4px;
+            height: 8px;
+            cursor: ns-resize;
+        }
+        .frame-resize-bottom-left {
+            bottom: -5px;
+            right: -5px;
+            width: 12px;
+            height: 12px;
+            cursor: nesw-resize;
+            background: var(--blue-primary);
+            border-radius: 50%;
+            opacity: 0.75;
+        }
+        .frame-resize-bottom-right {
+            bottom: -5px;
+            left: -5px;
+            width: 12px;
+            height: 12px;
+            cursor: nwse-resize;
+            background: var(--blue-primary);
+            border-radius: 50%;
+            opacity: 0.75;
+        }
+        .frame-resize-right:hover, .frame-resize-left:hover { background: rgba(29, 78, 216, 0.25); }
+        .frame-resize-bottom:hover, .frame-resize-top:hover { background: rgba(29, 78, 216, 0.25); }
         
         .col-resizer {
             position: absolute;
@@ -915,6 +1018,11 @@
             <input type="file" accept=".xlsx, .xls" id="excelInput" onchange="importEmployeeExcel(event)">
         </div>
 
+        <!-- زر حذف ملف الإكسيل بالكامل لإضافة ملف جديد -->
+        <button type="button" class="delete-excel-btn" onclick="deleteEmployeeExcel()" title="حذف ملف الإكسيل الحالي وإضافة إكسيل جديد">
+            🗑️
+        </button>
+
         <!-- زر الترس للإعدادات -->
         <div class="gear-btn" onclick="openSettingsModal()" title="إعدادات السيمات والثوابت الضريبية">
             ⚙️
@@ -946,7 +1054,7 @@
             <div class="input-group">
                 <label>اسم الموظف أو رقم الصرف:</label>
                 <div class="input-with-mic">
-                    <input type="text" id="s1_empName" placeholder="مثال: أحمد محمد..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterCustomDropdown(1)" onfocus="filterCustomDropdown(1)">
+                    <input type="text" id="s1_empName" placeholder="مثال: أحمد محمد أو عبد المطلب..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterCustomDropdown(1)" onfocus="filterCustomDropdown(1)">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('s1_empName', 'name', this)" title="إدخال صوتي للاسم أو رقم الصرف">🎙️</button>
                 </div>
                 <div id="s1_dropdown" class="custom-dropdown hidden-dropdown"></div>
@@ -969,15 +1077,18 @@
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>الوظيفة:</label>
-                <input type="text" id="s1_jobTitle" placeholder="الوظيفة..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <input type="text" id="s1_jobTitle" placeholder="ابحث أو اكتب الوظيفة..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterFieldDropdown(1, 'jobTitle')" onfocus="filterFieldDropdown(1, 'jobTitle')">
+                <div id="s1_jobTitle_dropdown" class="custom-dropdown hidden-dropdown"></div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>مركز التكلفة:</label>
-                <input type="text" id="s1_costCenter" placeholder="مركز التكلفة..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <input type="text" id="s1_costCenter" placeholder="ابحث أو اكتب مركز التكلفة..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterFieldDropdown(1, 'costCenter')" onfocus="filterFieldDropdown(1, 'costCenter')">
+                <div id="s1_costCenter_dropdown" class="custom-dropdown hidden-dropdown"></div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>كود الإدارة:</label>
-                <input type="text" id="s1_deptCode" placeholder="كود الإدارة..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <input type="text" id="s1_deptCode" placeholder="ابحث أو اكتب كود الإدارة..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterFieldDropdown(1, 'deptCode')" onfocus="filterFieldDropdown(1, 'deptCode')">
+                <div id="s1_deptCode_dropdown" class="custom-dropdown hidden-dropdown"></div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>رقم التليفون:</label>
@@ -998,7 +1109,7 @@
             <div class="input-group">
                 <label>إجمالي الاستحقاقات (جنية):</label>
                 <div class="input-with-mic">
-                    <input type="number" id="grossSalary" class="ltr-num-input" value="" placeholder="أدخل الاستحقاقات" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <input type="text" inputmode="decimal" id="grossSalary" class="ltr-num-input" value="" placeholder="أدخل الاستحقاقات" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('grossSalary', 'number', this)" title="إدخال صوتي">🎙️</button>
                 </div>
             </div>
@@ -1027,35 +1138,35 @@
             <div class="input-group" id="s1_disabilityGroup" style="display: none; margin-top: 10px;">
                 <label>إعفاء الإعاقة (جنية - قابل للتعديل):</label>
                 <div class="input-with-mic">
-                    <input type="number" id="s1_disabilityEx" class="ltr-num-input" value="0" placeholder="833.33" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <input type="text" inputmode="decimal" id="s1_disabilityEx" class="ltr-num-input" value="0" placeholder="833.33" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('s1_disabilityEx', 'number', this)" title="إدخال صوتي">🎙️</button>
                 </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>العلاوة المنضمة (جنية):</label>
                 <div class="input-with-mic">
-                    <input type="number" id="allowance" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <input type="text" inputmode="decimal" id="allowance" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('allowance', 'number', this)" title="إدخال صوتي">🎙️</button>
                 </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>التأمينات الاجتماعية (جنية):</label>
                 <div class="input-with-mic">
-                    <input type="number" id="insurance" class="ltr-num-input" value="" placeholder="1670" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <input type="text" inputmode="decimal" id="insurance" class="ltr-num-input" value="" placeholder="1670" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('insurance', 'number', this)" title="إدخال صوتي">🎙️</button>
                 </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>قسط مدة سابقة (جنية):</label>
                 <div class="input-with-mic">
-                    <input type="number" id="prevLoan" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <input type="text" inputmode="decimal" id="prevLoan" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('prevLoan', 'number', this)" title="إدخال صوتي">🎙️</button>
                 </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>اشتراكات الصناديق (جنية):</label>
                 <div class="input-with-mic">
-                    <input type="number" id="funds" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <input type="text" inputmode="decimal" id="funds" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('funds', 'number', this)" title="إدخال صوتي">🎙️</button>
                 </div>
             </div>
@@ -1069,14 +1180,14 @@
             <div class="input-group" style="margin-top: 10px;">
                 <label>الأرباح (جنية):</label>
                 <div class="input-with-mic">
-                    <input type="number" id="otherExemption" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <input type="text" inputmode="decimal" id="otherExemption" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('otherExemption', 'number', this)" title="إدخال صوتي">🎙️</button>
                 </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>استقطاعات أخرى (سكر ومحمول وشهدا وغيره):</label>
                 <div class="input-with-mic">
-                    <input type="number" id="otherDeductions" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <input type="text" inputmode="decimal" id="otherDeductions" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('otherDeductions', 'number', this)" title="إدخال صوتي">🎙️</button>
                 </div>
             </div>
@@ -1131,7 +1242,7 @@
             <div class="input-group">
                 <label>اسم الموظف أو رقم الصرف:</label>
                 <div class="input-with-mic">
-                    <input type="text" id="s2_empName" placeholder="مثال: أحمد محمد..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterCustomDropdown(2)" onfocus="filterCustomDropdown(2)">
+                    <input type="text" id="s2_empName" placeholder="مثال: أحمد محمد أو عبد المطلب..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterCustomDropdown(2)" onfocus="filterCustomDropdown(2)">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('s2_empName', 'name', this)" title="إدخال صوتي للاسم أو رقم الصرف">🎙️</button>
                 </div>
                 <div id="s2_dropdown" class="custom-dropdown hidden-dropdown"></div>
@@ -1154,15 +1265,18 @@
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>الوظيفة:</label>
-                <input type="text" id="s2_jobTitle" placeholder="الوظيفة..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <input type="text" id="s2_jobTitle" placeholder="ابحث أو اكتب الوظيفة..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterFieldDropdown(2, 'jobTitle')" onfocus="filterFieldDropdown(2, 'jobTitle')">
+                <div id="s2_jobTitle_dropdown" class="custom-dropdown hidden-dropdown"></div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>مركز التكلفة:</label>
-                <input type="text" id="s2_costCenter" placeholder="مركز التكلفة..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <input type="text" id="s2_costCenter" placeholder="ابحث أو اكتب مركز التكلفة..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterFieldDropdown(2, 'costCenter')" onfocus="filterFieldDropdown(2, 'costCenter')">
+                <div id="s2_costCenter_dropdown" class="custom-dropdown hidden-dropdown"></div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>كود الإدارة:</label>
-                <input type="text" id="s2_deptCode" placeholder="كود الإدارة..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <input type="text" id="s2_deptCode" placeholder="ابحث أو اكتب كود الإدارة..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="filterFieldDropdown(2, 'deptCode')" onfocus="filterFieldDropdown(2, 'deptCode')">
+                <div id="s2_deptCode_dropdown" class="custom-dropdown hidden-dropdown"></div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>رقم التليفون:</label>
@@ -1183,21 +1297,21 @@
             <div class="input-group">
                 <label>آخر وعاء سابق (جنية):</label>
                 <div class="input-with-mic">
-                    <input type="number" id="s2_prevBase" class="ltr-num-input" value="" placeholder="فارغ إن لم يوجد" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <input type="text" inputmode="decimal" id="s2_prevBase" class="ltr-num-input" value="" placeholder="فارغ إن لم يوجد" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('s2_prevBase', 'number', this)" title="إدخال صوتي">🎙️</button>
                 </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>مدة العمل الخاصة بأخر وعاء سابق (أيام):</label>
                 <div class="input-with-mic">
-                    <input type="number" id="s2_prevWorkDays" class="ltr-num-input" value="" placeholder="فارغ إن لم يوجد" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <input type="text" inputmode="decimal" id="s2_prevWorkDays" class="ltr-num-input" value="" placeholder="فارغ إن لم يوجد" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('s2_prevWorkDays', 'number', this)" title="إدخال صوتي">🎙️</button>
                 </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>ضريبة آخر وعاء سابق (جنية):</label>
                 <div class="input-with-mic">
-                    <input type="number" id="s2_prevTax" class="ltr-num-input" value="" placeholder="فارغ إن لم يوجد" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <input type="text" inputmode="decimal" id="s2_prevTax" class="ltr-num-input" value="" placeholder="فارغ إن لم يوجد" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('s2_prevTax', 'number', this)" title="إدخال صوتي">🎙️</button>
                 </div>
             </div>
@@ -1208,14 +1322,14 @@
             <div class="input-group">
                 <label>إجمالي الاستحقاقات (المرتب والبدلات والحوافز) (جنية):</label>
                 <div class="input-with-mic">
-                    <input type="number" id="s2_gross" class="ltr-num-input" value="" placeholder="أدخل استحقاقات الفترة" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <input type="text" inputmode="decimal" id="s2_gross" class="ltr-num-input" value="" placeholder="أدخل استحقاقات الفترة" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('s2_gross', 'number', this)" title="إدخال صوتي">🎙️</button>
                 </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>مدة العمل بالفترة (أيام):</label>
                 <div class="input-with-mic">
-                    <input type="number" id="s2_days" class="ltr-num-input" value="" placeholder="أدخل عدد أيام الفترة يدويآ" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="updatePersonalEx()">
+                    <input type="text" inputmode="decimal" id="s2_days" class="ltr-num-input" value="" placeholder="أدخل عدد أيام الفترة يدويآ" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="updatePersonalEx()">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('s2_days', 'number', this)" title="إدخال صوتي">🎙️</button>
                 </div>
             </div>
@@ -1237,49 +1351,49 @@
             <div class="input-group" style="margin-top: 10px;">
                 <label>الإعفاء الشخصي بالفترة (جنية - منسب تلقائياً وقابل للتعديل):</label>
                 <div class="input-with-mic">
-                    <input type="number" id="s2_personalEx" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="updateDisabilityEx()">
+                    <input type="text" inputmode="decimal" id="s2_personalEx" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="updateDisabilityEx()">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('s2_personalEx', 'number', this)" title="إدخال صوتي">🎙️</button>
                 </div>
             </div>
             <div class="input-group" id="disabilityGroup" style="margin-top: 10px;">
                 <label>إعفاء الإعاقة (جنية - بحد أقصى 833.33):</label>
                 <div class="input-with-mic">
-                    <input type="number" id="s2_disabilityEx" class="ltr-num-input" value="0" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <input type="text" inputmode="decimal" id="s2_disabilityEx" class="ltr-num-input" value="0" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('s2_disabilityEx', 'number', this)" title="إدخال صوتي">🎙️</button>
                 </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>العلاوة المنضمة (جنية - منسبة تلقائياً وقابلة للتعديل):</label>
                 <div class="input-with-mic">
-                    <input type="number" id="s2_allowance" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <input type="text" inputmode="decimal" id="s2_allowance" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('s2_allowance', 'number', this)" title="إدخال صوتي">🎙️</button>
                 </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>التأمينات الاجتماعية (جنية):</label>
                 <div class="input-with-mic">
-                    <input type="number" id="s2_insurance" class="ltr-num-input" value="" placeholder="1670" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <input type="text" inputmode="decimal" id="s2_insurance" class="ltr-num-input" value="" placeholder="1670" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('s2_insurance', 'number', this)" title="إدخال صوتي">🎙️</button>
                 </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>قسط مدة سابقة (جنية):</label>
                 <div class="input-with-mic">
-                    <input type="number" id="s2_prevLoan" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <input type="text" inputmode="decimal" id="s2_prevLoan" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('s2_prevLoan', 'number', this)" title="إدخال صوتي">🎙️</button>
                 </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>الصناديق الخاصة (مدخل يدوي):</label>
                 <div class="input-with-mic">
-                    <input type="number" id="s2_funds" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <input type="text" inputmode="decimal" id="s2_funds" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('s2_funds', 'number', this)" title="إدخال صوتي">🎙️</button>
                 </div>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>الأرباح / إعفاءات أخرى (جنية):</label>
                 <div class="input-with-mic">
-                    <input type="number" id="s2_profits" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                    <input type="text" inputmode="decimal" id="s2_profits" class="ltr-num-input" value="" placeholder="0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                     <button type="button" class="mic-btn" onclick="startVoiceInput('s2_profits', 'number', this)" title="إدخال صوتي">🎙️</button>
                 </div>
             </div>
@@ -1405,12 +1519,20 @@ let batchEmployeesData = [];
 let customColumns = [];
 let currentSelectedEmpIndex = -1;
 let lastSampleCalculationData = null;
-let lawFrameZoomLevel = 1;
 
 function fmt4(num) {
     var n = parseFloat(num);
     if (isNaN(n)) return "0";
     return parseFloat(n.toFixed(4)).toString();
+}
+
+function readNumInput(id) {
+    var el = document.getElementById(id);
+    if (!el) return 0;
+    var raw = el.value.toString().replace(/٫/g, '.').replace(/,/g, '').trim();
+    if (raw === "") return 0;
+    var n = parseFloat(raw);
+    return isNaN(n) ? 0 : n;
 }
 
 try {
@@ -1458,33 +1580,95 @@ document.addEventListener('click', function(e) {
 
 function buildLawToolbarHTML(tableSelector) {
     return `
-        <button type="button" class="modal-btn" onclick="adjustLawFrameScale(0.08)" title="تكبير الإطار الخارجي">🔍+ تكبير الإطار</button>
-        <button type="button" class="modal-btn" style="background:var(--pink-btn-bg);" onclick="adjustLawFrameScale(-0.08)" title="تصغير الإطار الخارجي">🔍- تصغير الإطار</button>
+        <button type="button" class="modal-btn" onclick="adjustLawFrameWidth(35)" title="توسيع عرض الإطار">↔️+ توسيع الإطار</button>
+        <button type="button" class="modal-btn" style="background:var(--pink-btn-bg);" onclick="adjustLawFrameWidth(-35)" title="تضييق عرض الإطار">↔️- تضييق الإطار</button>
         <button type="button" class="modal-btn" onclick="zoomLawCols('${tableSelector}', 25)" title="توسيع الأعمدة">➕ توسيع الأعمدة</button>
-        <button type="button" class="modal-btn" style="background:var(--pink-btn-bg);" onclick="zoomLawCols('${tableSelector}', -25)" title="تضييق الأعمدة وملاءمة الكتابة">➖ تضييق الأعمدة</button>
-        <button type="button" class="modal-btn" style="background:#0d9488;" onclick="toggleLawWrapMode()" title="ملاءمة الكتابة داخل الخانات">📝 التفاف النص</button>
+        <button type="button" class="modal-btn" style="background:var(--pink-btn-bg);" onclick="zoomLawCols('${tableSelector}', -25)" title="تضييق الأعمدة وتكييف الكتابة">➖ تضييق الأعمدة</button>
+        <button type="button" class="modal-btn" style="background:#0d9488;" onclick="toggleLawWrapMode()" title="ملاءمة وتكييف الكتابة داخل الخانات">📝 تكييف النص</button>
         <button type="button" class="modal-btn" style="background:#16a34a;" onclick="window.print()" title="طباعة A4">🖨️ طباعة A4</button>
-        <button type="button" class="modal-btn" onclick="saveModalAsImage()" title="حفظ كصورة">💾 حفظ كصورة</button>
+        <button type="button" class="modal-btn" onclick="saveModalAsImage()" title="حفظ كصورة عالية الجودة">💾 حفظ كصورة</button>
     `;
 }
 
-function adjustLawFrameScale(delta) {
-    lawFrameZoomLevel = Math.max(0.5, Math.min(1.4, parseFloat((lawFrameZoomLevel + delta).toFixed(2))));
-    var frame = document.getElementById('captureTaxTableArea');
-    if (frame) {
-        frame.style.transform = `scale(${lawFrameZoomLevel})`;
+function attachFrameEdgeResizeHandles(frameId) {
+    var frame = document.getElementById(frameId);
+    if (!frame) return;
+
+    var handlesHTML = `
+        <div class="frame-resize-handle frame-resize-top" onmousedown="initFrameEdgeDrag(event, '${frameId}', 'top')" title="سحب الضلع العلوي"></div>
+        <div class="frame-resize-handle frame-resize-bottom" onmousedown="initFrameEdgeDrag(event, '${frameId}', 'bottom')" title="سحب الضلع السفلي"></div>
+        <div class="frame-resize-handle frame-resize-left" onmousedown="initFrameEdgeDrag(event, '${frameId}', 'left')" title="سحب الضلع الأيسر"></div>
+        <div class="frame-resize-handle frame-resize-right" onmousedown="initFrameEdgeDrag(event, '${frameId}', 'right')" title="سحب الضلع الأيمن"></div>
+        <div class="frame-resize-handle frame-resize-bottom-left" onmousedown="initFrameEdgeDrag(event, '${frameId}', 'bottom-left')" title="تحكم بالزاوية"></div>
+        <div class="frame-resize-handle frame-resize-bottom-right" onmousedown="initFrameEdgeDrag(event, '${frameId}', 'bottom-right')" title="تحكم بالزاوية"></div>
+    `;
+    frame.insertAdjacentHTML('beforeend', handlesHTML);
+}
+
+function initFrameEdgeDrag(e, frameId, edge) {
+    e.preventDefault();
+    e.stopPropagation();
+    var frame = document.getElementById(frameId);
+    if (!frame) return;
+
+    var startX = e.clientX;
+    var startY = e.clientY;
+    var rect = frame.getBoundingClientRect();
+    var startWidth = rect.width;
+    var startHeight = rect.height;
+
+    function onMove(ev) {
+        var dx = ev.clientX - startX;
+        var dy = ev.clientY - startY;
+
+        if (edge === 'left' || edge === 'bottom-right') {
+            var wLeft = Math.max(260, startWidth - dx);
+            frame.style.maxWidth = wLeft + 'px';
+            frame.style.width = wLeft + 'px';
+        } else if (edge === 'right' || edge === 'bottom-left') {
+            var wRight = Math.max(260, startWidth + dx);
+            frame.style.maxWidth = wRight + 'px';
+            frame.style.width = wRight + 'px';
+        }
+
+        if (edge === 'bottom' || edge === 'bottom-left' || edge === 'bottom-right') {
+            var hBottom = Math.max(180, startHeight + dy);
+            frame.style.minHeight = hBottom + 'px';
+        } else if (edge === 'top') {
+            var hTop = Math.max(180, startHeight - dy);
+            frame.style.minHeight = hTop + 'px';
+        }
     }
+
+    function onUp() {
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+    }
+
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onUp);
+}
+
+function adjustLawFrameWidth(deltaPx) {
+    var frame = document.getElementById('captureTaxTableArea');
+    if (!frame) return;
+    var currentW = frame.getBoundingClientRect().width;
+    var nextW = Math.max(260, currentW + deltaPx);
+    frame.style.maxWidth = nextW + 'px';
+    frame.style.width = nextW + 'px';
 }
 
 function zoomLawCols(selector, deltaPx) {
+    var frame = document.getElementById('captureTaxTableArea');
+    if (frame) frame.classList.add('wrap-mode');
+    var table = document.querySelector(selector);
+    if (table) table.style.tableLayout = 'fixed';
     var thList = document.querySelectorAll(selector + ' th');
     thList.forEach(function(th) {
-        var currentW = th.offsetWidth;
-        var nextW = currentW + deltaPx;
-        if (nextW >= 65) {
-            th.style.width = nextW + 'px';
-            th.style.minWidth = nextW + 'px';
-        }
+        var currentW = th.getBoundingClientRect().width;
+        var nextW = Math.max(55, currentW + deltaPx);
+        th.style.width = nextW + 'px';
+        th.style.minWidth = '0px';
     });
 }
 
@@ -1495,23 +1679,22 @@ function toggleLawWrapMode() {
     }
 }
 
-/* جدول قانون الدخل والثوابت الضريبية (بدون حرف k وبتنسيق قابل للطباعة A4 والتوسيع والتضييق) */
+/* جدول قانون الدخل والثوابت الضريبية (بدون حرف k وبتنسيق قابل للطباعة A4 والتوسيع والتضييق والتكييف) */
 function openTaxConstantsModal() {
-    lawFrameZoomLevel = 1;
     var tableHTML = `
         <div id="captureTaxTableArea" class="printable-law-frame wrap-mode a4-print-ready">
-            <p style="margin-bottom:10px; text-align:center; font-weight:bold;">جدول شرائح وقواعد حساب ضريبة الدخل السنوية (ملاءمة طباعة A4):</p>
+            <p style="margin-bottom:10px; text-align:center; font-weight:bold;">جدول شرائح وقواعد حساب ضريبة الدخل السنوية (تحكم كامل في الأضلاع وملاءمة طباعة A4):</p>
             <div class="tax-table-container">
-                <table id="lawBracketsTable" style="table-layout: fixed; min-width: 720px;">
+                <table id="lawBracketsTable">
                     <thead>
                         <tr>
-                            <th style="width: 85px;">سعر الضريبة <span class="sort-circle-btn" onclick="sortModalTable(0)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
-                            <th style="width: 110px;">صافي الدخل حتى 600,000 جنيه <span class="sort-circle-btn" onclick="sortModalTable(1)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
-                            <th style="width: 105px;">صافي 600,000 إلى 700,000 جنيه <span class="sort-circle-btn" onclick="sortModalTable(2)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
-                            <th style="width: 105px;">صافي 700,000 إلى 800,000 جنيه <span class="sort-circle-btn" onclick="sortModalTable(3)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
-                            <th style="width: 105px;">صافي 800,000 إلى 900,000 جنيه <span class="sort-circle-btn" onclick="sortModalTable(4)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
-                            <th style="width: 110px;">صافي 900,000 إلى 1,200,000 جنيه <span class="sort-circle-btn" onclick="sortModalTable(5)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
-                            <th style="width: 110px;">أكثر من 1,200,000 جنيه <span class="sort-circle-btn" onclick="sortModalTable(6)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
+                            <th>سعر الضريبة <span class="sort-circle-btn" onclick="sortModalTable(0)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
+                            <th>صافي الدخل حتى 600,000 جنيه <span class="sort-circle-btn" onclick="sortModalTable(1)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
+                            <th>صافي 600,000 إلى 700,000 جنيه <span class="sort-circle-btn" onclick="sortModalTable(2)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
+                            <th>صافي 700,000 إلى 800,000 جنيه <span class="sort-circle-btn" onclick="sortModalTable(3)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
+                            <th>صافي 800,000 إلى 900,000 جنيه <span class="sort-circle-btn" onclick="sortModalTable(4)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
+                            <th>صافي 900,000 إلى 1,200,000 جنيه <span class="sort-circle-btn" onclick="sortModalTable(5)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
+                            <th>أكثر من 1,200,000 جنيه <span class="sort-circle-btn" onclick="sortModalTable(6)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1530,11 +1713,11 @@ function openTaxConstantsModal() {
     `;
     document.getElementById('modalActionsBar').innerHTML = buildLawToolbarHTML('#lawBracketsTable');
     showModal("قانون وجدول شرائح الدخل الضريبي", tableHTML);
+    attachFrameEdgeResizeHandles('captureTaxTableArea');
 }
 
-/* جدول وعاء التعلية: شرح منظم ومرتب للشرائح بالقيم الكاملة بدون حرف k مع أزرار الطباعة والتكبير والتصغير */
+/* جدول وعاء التعلية: شرح منظم ومرتب للشرائح بالقيم الكاملة بدون حرف k مع تحكم كامل في الأضلاع */
 function openAdditionBaseTableModal() {
-    lawFrameZoomLevel = 1;
     var baseTableHTML = `
         <div id="captureTaxTableArea" class="printable-law-frame wrap-mode a4-print-ready">
             <p style="font-size:0.86rem; margin-bottom:12px; line-height:1.65; font-weight:600;">
@@ -1542,15 +1725,15 @@ function openAdditionBaseTableModal() {
                 عند وجود صافي بعد الضريبة مثلاً في حدود 900,000 إلى 910,000 أو أعلى، فإن الوعاء قبل الضريبة يتجاوز 1,200,000 جنيه، فيُعامل في المعادلة الجبرية والتشريح ضمن فئة (أكثر من 1,200,000 جنيه).
             </p>
             <div class="tax-table-container">
-                <table id="additionBaseTable" style="table-layout: fixed; min-width: 760px;">
+                <table id="additionBaseTable">
                     <thead>
                         <tr>
-                            <th style="width: 115px;">حدود الوعاء المستهدف (الصافي)<div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
-                            <th style="width: 115px;">حدود الوعاء السنوي المتوقع<div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
-                            <th style="width: 110px;">فئة القانون المعتمدة<div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
-                            <th style="width: 65px;">الثابت<div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
-                            <th style="width: 65px;">المتمم<div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
-                            <th style="width: 285px; text-align:right; padding-right:10px;">تشريح الشرائح حسب الجدول المرفق<div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
+                            <th>حدود الوعاء المستهدف (الصافي)<div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
+                            <th>حدود الوعاء السنوي المتوقع<div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
+                            <th>فئة القانون المعتمدة<div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
+                            <th>الثابت<div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
+                            <th>المتمم<div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
+                            <th style="text-align:right; padding-right:10px;">تشريح الشرائح حسب الجدول المرفق<div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1704,24 +1887,24 @@ function openAdditionBaseTableModal() {
     `;
     document.getElementById('modalActionsBar').innerHTML = buildLawToolbarHTML('#additionBaseTable');
     showModal("جدول وعاء التعلية وتحديد فئة القانون", baseTableHTML);
+    attachFrameEdgeResizeHandles('captureTaxTableArea');
 }
 
 /* جدول الشرح وقواعد الاحتساب موضحاً الثابت الضريبي وكيف جاء بالتفصيل */
 function openTaxConstantExplanationModal() {
-    lawFrameZoomLevel = 1;
     var explanationHTML = `
         <div id="captureTaxTableArea" class="printable-law-frame wrap-mode a4-print-ready">
             <p style="font-size:0.85rem; margin-bottom:12px; line-height:1.6;">
                 في حسبة التعلية الجبرية، يتم استخدام "الثابت الضريبي" لكل نطاق وعاء لخصم الفروق التراكمية الناتجة عن الشرائح السابقة المعفاة أو الأقل سعراً. إليك جدول تفصيل الثوابت الضريبية وكيف جاءت كل قيمة:
             </p>
             <div class="tax-table-container">
-                <table id="explanationTable" style="table-layout: fixed; min-width: 720px;">
+                <table id="explanationTable">
                     <thead>
                         <tr>
-                            <th style="width: 145px;">نطاق الوعاء السنوي <span class="sort-circle-btn" onclick="sortExplanationTable(0)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
-                            <th style="width: 90px;">الشريحة الحدية <span class="sort-circle-btn" onclick="sortExplanationTable(1)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
-                            <th style="width: 115px;">الثابت الضريبي المعتمد <span class="sort-circle-btn" onclick="sortExplanationTable(2)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
-                            <th style="width: 370px; text-align: right; padding-right: 12px;">كيف جاء الثابت الضريبي تفصيلياً (الحسبة والمنشأ) <span class="sort-circle-btn" onclick="sortExplanationTable(3)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
+                            <th>نطاق الوعاء السنوي <span class="sort-circle-btn" onclick="sortExplanationTable(0)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
+                            <th>الشريحة الحدية <span class="sort-circle-btn" onclick="sortExplanationTable(1)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
+                            <th>الثابت الضريبي المعتمد <span class="sort-circle-btn" onclick="sortExplanationTable(2)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
+                            <th style="text-align: right; padding-right: 12px;">كيف جاء الثابت الضريبي تفصيلياً (الحسبة والمنشأ) <span class="sort-circle-btn" onclick="sortExplanationTable(3)" title="ترتيب">↕</span><div class="col-resizer" onmousedown="initColResize(event, this)"></div></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1798,6 +1981,7 @@ function openTaxConstantExplanationModal() {
     `;
     document.getElementById('modalActionsBar').innerHTML = buildLawToolbarHTML('#explanationTable');
     showModal("شرح الثوابت الضريبية وتفصيلها", explanationHTML);
+    attachFrameEdgeResizeHandles('captureTaxTableArea');
 }
 
 function sortExplanationTable(colIndex) {
@@ -1833,19 +2017,40 @@ function sortModalTable(colIndex) {
 function saveModalAsImage() {
     var targetElement = document.getElementById('captureTaxTableArea') || document.getElementById('modalContentArea');
     var actionsBar = document.getElementById('modalActionsBar');
+    var handles = targetElement ? targetElement.querySelectorAll('.frame-resize-handle') : [];
     var prevTransform = targetElement ? targetElement.style.transform : '';
-    if (targetElement) targetElement.style.transform = 'scale(1)';
+    var prevBg = targetElement ? targetElement.style.backgroundColor : '';
+
+    if (targetElement) {
+        targetElement.style.transform = 'scale(1)';
+        targetElement.style.backgroundColor = getComputedStyle(document.body).getPropertyValue('--card-bg') || '#ffffff';
+    }
+    handles.forEach(function(h) { h.style.display = 'none'; });
     actionsBar.style.display = 'none';
-    
-    html2canvas(targetElement, { scale: 2, useCORS: true, logging: false }).then(function(canvas) {
-        if (targetElement) targetElement.style.transform = prevTransform;
+
+    html2canvas(targetElement, {
+        scale: 3,
+        useCORS: true,
+        allowTaint: true,
+        logging: false,
+        windowWidth: targetElement ? Math.max(targetElement.scrollWidth + 40, document.documentElement.clientWidth) : undefined
+    }).then(function(canvas) {
+        if (targetElement) {
+            targetElement.style.transform = prevTransform;
+            targetElement.style.backgroundColor = prevBg;
+        }
+        handles.forEach(function(h) { h.style.display = ''; });
         actionsBar.style.display = 'flex';
         var link = document.createElement('a');
-        link.download = 'جدول_الثوابت_والشرح_الضريبي.png';
-        link.href = canvas.toDataURL('image/png');
+        link.download = 'جدول_الثوابت_والشرح_الضريبي_HD.png';
+        link.href = canvas.toDataURL('image/png', 1.0);
         link.click();
     }).catch(function(err) {
-        if (targetElement) targetElement.style.transform = prevTransform;
+        if (targetElement) {
+            targetElement.style.transform = prevTransform;
+            targetElement.style.backgroundColor = prevBg;
+        }
+        handles.forEach(function(h) { h.style.display = ''; });
         actionsBar.style.display = 'flex';
         alert("حدث خطأ أثناء حفظ الصورة: " + err.message);
     });
@@ -1857,11 +2062,11 @@ function saveSampleSheetAsJPG() {
     var hideBtns = targetElement.querySelectorAll('.no-print-icon');
     hideBtns.forEach(function(b) { b.style.display = 'none'; });
 
-    html2canvas(targetElement, { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false }).then(function(canvas) {
+    html2canvas(targetElement, { scale: 3, backgroundColor: '#ffffff', useCORS: true, logging: false }).then(function(canvas) {
         hideBtns.forEach(function(b) { b.style.display = 'inline-flex'; });
         var link = document.createElement('a');
         link.download = 'عينة_تشريح_التعلية_A4.jpg';
-        link.href = canvas.toDataURL('image/jpeg', 0.95);
+        link.href = canvas.toDataURL('image/jpeg', 0.98);
         link.click();
     }).catch(function(err) {
         hideBtns.forEach(function(b) { b.style.display = 'inline-flex'; });
@@ -2245,7 +2450,7 @@ function renderBatchTable(dataToRender) {
         }
         
         tableHTML += `
-            <tr data-search="${normalizeArabic(payId + ' ' + name)}" data-index="${i}">
+            <tr data-search="${buildFlexibleSearchText(payId + ' ' + name)}" data-index="${i}">
                 <td><input type="text" class="batch-edit-payid" value="${payId}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onchange="updateBatchField(${i}, 'payId', this.value)"></td>
                 <td style="text-align:right;"><input type="text" class="batch-edit-name" value="${name}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onchange="updateBatchField(${i}, 'name', this.value)" style="text-align:right;"></td>
                 <td><input type="number" class="batch-edit-gross" value="${gross}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onchange="updateBatchField(${i}, 'gross', this.value)"></td>
@@ -2289,8 +2494,10 @@ function renderBatchTable(dataToRender) {
 function initColResize(e, resizer) {
     e.stopPropagation();
     var th = resizer.parentElement;
+    var table = th.closest('table');
+    if (table) table.style.tableLayout = 'fixed';
     var startX = e.pageX;
-    var startWidth = th.offsetWidth;
+    var startWidth = th.getBoundingClientRect().width;
     resizer.classList.add('resizing');
 
     function onMouseMove(moveEvent) {
@@ -2298,7 +2505,7 @@ function initColResize(e, resizer) {
         var newWidth = startWidth + diff;
         if (newWidth > 50) {
             th.style.width = newWidth + 'px';
-            th.style.minWidth = newWidth + 'px';
+            th.style.minWidth = '0px';
         }
     }
 
@@ -2353,20 +2560,11 @@ function explainHighRatio(empName, ratioVal, grossVal, pBaseVal, pDaysVal, addVa
 
 function filterBatchTableResults() {
     var rawQuery = document.getElementById('batchSearchInput').value;
-    var normQuery = normalizeArabic(rawQuery);
-    var queryWords = normQuery.split(/\s+/).filter(function(w) { return w.length > 0; });
     var rows = document.querySelectorAll('#batchTableBody tr');
     
     rows.forEach(function(row) {
-        var text = row.getAttribute('data-search');
-        var allFound = true;
-        for (var w = 0; w < queryWords.length; w++) {
-            if (!text.includes(queryWords[w])) {
-                allFound = false;
-                break;
-            }
-        }
-        if (allFound || queryWords.length === 0) {
+        var text = row.getAttribute('data-search') || '';
+        if (matchesFlexibleQuery(text, rawQuery)) {
             row.style.display = '';
         } else {
             row.style.display = 'none';
@@ -2450,6 +2648,28 @@ try {
     globalEmployeesData = [];
 }
 
+function deleteEmployeeExcel() {
+    if (!globalEmployeesData || globalEmployeesData.length === 0) {
+        try { localStorage.removeItem('persistentEmployees2274'); } catch(e) {}
+        document.getElementById('fileStatus').innerText = "لا يوجد ملف إكسيل محفوظ حالياً. يمكنك رفع ملف إكسيل جديد بالضغط على (+)";
+        alert("تم تفريغ حالة الإكسيل. يمكنك الآن رفع ملف إكسيل جديد.");
+        return;
+    }
+
+    if (confirm("هل أنت متأكد من حذف ملف الإكسيل الحالي (" + globalEmployeesData.length + " موظف) لإضافة ملف إكسيل جديد؟")) {
+        globalEmployeesData = [];
+        currentSelectedEmpIndex = -1;
+        s2_employeeSelected = false;
+        currentRawAllowance = 0;
+        try { localStorage.removeItem('persistentEmployees2274'); } catch(e) {}
+        var fileInp = document.getElementById('excelInput');
+        if (fileInp) fileInp.value = "";
+        closeAllDropdowns();
+        document.getElementById('fileStatus').innerText = "تم حذف ملف الإكسيل بنجاح. برجاء رفع ملف الإكسيل الجديد بالضغط على (+)";
+        alert("تم حذف ملف الإكسيل بنجاح! يمكنك الآن رفع ملف الإكسيل الجديد.");
+    }
+}
+
 function normalizeArabic(text) {
     if (text === undefined || text === null) return "";
     return text
@@ -2461,6 +2681,38 @@ function normalizeArabic(text) {
         .replace(/\s+/g, " ")
         .trim()
         .toLowerCase();
+}
+
+/* مطابقة مرنة للمسافات وبادئات مثل عبد / ال / عبد المطلب / عبد الله / عبد اللطيف */
+function buildFlexibleSearchText(text) {
+    var norm = normalizeArabic(text);
+    var spaceless = norm.replace(/\s+/g, "");
+    var abdAlJoined = norm.replace(/\bعبد\s+ال/g, "عبدال");
+    var abdAlSplit = norm.replace(/عبدال/g, "عبد ال");
+    return [norm, spaceless, abdAlJoined, abdAlSplit].join(" | ");
+}
+
+function matchesFlexibleQuery(targetStr, rawQuery) {
+    var normQ = normalizeArabic(rawQuery);
+    if (!normQ) return true;
+
+    var spacelessTarget = normalizeArabic(targetStr).replace(/\s+/g, "");
+    var flexTarget = buildFlexibleSearchText(targetStr);
+
+    var tokens = normQ.split(/\s+/).filter(function(w) { return w.length > 0; });
+    for (var i = 0; i < tokens.length; i++) {
+        var tok = tokens[i];
+        var tokNoSpace = tok.replace(/\s+/g, "");
+        var tokAbdJoined = tok.replace(/^عبد\s*ال/, "عبدال");
+        var tokAbdSplit = tok.replace(/^عبدال/, "عبد ال");
+
+        var ok = flexTarget.includes(tok) ||
+                 flexTarget.includes(tokAbdJoined) ||
+                 flexTarget.includes(tokAbdSplit) ||
+                 spacelessTarget.includes(tokNoSpace);
+        if (!ok) return false;
+    }
+    return true;
 }
 
 function cleanExactArabic(text) {
@@ -2481,7 +2733,7 @@ function cleanPhone(phone) {
     return cleaned;
 }
 
-/* الإدخال الصوتي المباشر لكل خانة */
+/* الإدخال الصوتي المباشر لكل خانة مع دعم نطق العلامة العشرية */
 let activeVoiceRecognition = null;
 
 function convertArabicDigitsToEnglish(str) {
@@ -2495,14 +2747,17 @@ function convertArabicDigitsToEnglish(str) {
 }
 
 function parseSpokenNumberLTR(transcript) {
-    var text = convertArabicDigitsToEnglish(transcript.trim());
-    text = text.replace(/فاصلة|علامة عشريه|علامة عشرية|نقطة/g, '.');
-    text = text.replace(/،/g, '.');
+    var text = convertArabicDigitsToEnglish(transcript.trim().toLowerCase());
+    text = text.replace(/[\u064B-\u0652]/g, "").replace(/[أإآاٱ]/g, "ا").replace(/ة/g, "ه");
+
+    // تحويل نطق العلامة العشرية / الفاصل / النقطة / البوينت إلى نقطة عشرية قياسية
+    text = text.replace(/\s*(علامه\s*عشريه|علامة\s*عشرية|علامه|علامة|فاصل|فاصلة|فاصله|بوينت|نقطه|نقطة|دوت)\s*/g, ' . ');
+    text = text.replace(/،|٫/g, ' . ');
 
     var wordDigits = {
         'صفر': '0', 'زيرو': '0',
-        'واحد': '1', 'واحدة': '1',
-        'اتنين': '2', 'اثنين': '2', 'اثنان': '2',
+        'واحد': '1', 'واحدة': '1', 'واحده': '1',
+        'اتنين': '2', 'اثنين': '2', 'اثنان': '2', 'ثنين': '2',
         'تلاتة': '3', 'ثلاثة': '3', 'تلاته': '3', 'ثلاثه': '3',
         'اربعة': '4', 'أربعة': '4', 'اربعه': '4', 'أربعه': '4',
         'خمسة': '5', 'خمسه': '5',
@@ -2512,29 +2767,43 @@ function parseSpokenNumberLTR(transcript) {
         'تسعة': '9', 'تسعه': '9'
     };
 
-    var tokens = text.split(/\s+/);
+    var tokens = text.split(/\s+/).filter(function(t) { return t.length > 0; });
     var built = '';
+    var hasDot = false;
+
     for (var i = 0; i < tokens.length; i++) {
         var tok = tokens[i];
+        if (tok === '.') {
+            if (!hasDot) {
+                built += '.';
+                hasDot = true;
+            }
+            continue;
+        }
         if (wordDigits[tok] !== undefined) {
             built += wordDigits[tok];
         } else {
             var cleanedTok = tok.replace(/[^0-9.]/g, '');
             if (cleanedTok !== '') {
-                built += cleanedTok;
+                for (var c = 0; c < cleanedTok.length; c++) {
+                    var ch = cleanedTok[c];
+                    if (ch === '.') {
+                        if (!hasDot) {
+                            built += '.';
+                            hasDot = true;
+                        }
+                    } else {
+                        built += ch;
+                    }
+                }
             }
         }
     }
 
-    if (built !== '') {
-        var dotParts = built.split('.');
-        if (dotParts.length > 2) {
-            built = dotParts[0] + '.' + dotParts.slice(1).join('');
-        }
-        return built;
+    if (built.startsWith('.')) {
+        built = '0' + built;
     }
-
-    return text.replace(/[^0-9.]/g, '');
+    return built;
 }
 
 function startVoiceInput(inputId, mode, btnElement) {
@@ -2813,7 +3082,6 @@ function getVal(emp, keys) {
     return "";
 }
 
-/* مطابقة دقيقة لعمود "المعاملة الضريبية" بنفس الكتابة (بدون إعاقة / ذوي الإعاقة) */
 function isEmployeeDisability(emp) {
     var taxTrVal = getVal(emp, [
         'المعاملة الضريبية', 'معاملة ضريبية', 'الحالة الضريبية', 'TaxTreatment',
@@ -2846,14 +3114,6 @@ function filterCustomDropdown(systemNum) {
         return;
     }
 
-    var normInput = normalizeArabic(rawInput);
-    var queryWords = normInput.split(/\s+/).filter(function(w) { return w.length > 0; });
-    
-    if (queryWords.length === 0) {
-        dropdown.classList.add('hidden-dropdown');
-        return;
-    }
-
     dropdown.innerHTML = "";
     var matches = 0;
 
@@ -2862,21 +3122,9 @@ function filterCustomDropdown(systemNum) {
         var rawName = getVal(emp, ['اسم الموظف', 'الاسم', 'Name']);
         var rawPayId = getVal(emp, ['رقم الصرف', 'رقم_الصرف', 'PayID']);
         
-        var normName = normalizeArabic(rawName);
-        var normPayId = normalizeArabic(rawPayId);
-        
-        var isPayIdMatch = normPayId.includes(normalizeArabic(rawInput));
+        var combinedSearchTarget = buildFlexibleSearchText(rawName + " " + rawPayId);
 
-        var allWordsFound = true;
-        for (var w = 0; w < queryWords.length; w++) {
-            var word = queryWords[w];
-            if (!normName.includes(word)) {
-                allWordsFound = false;
-                break;
-            }
-        }
-
-        if (isPayIdMatch || allWordsFound) {
+        if (matchesFlexibleQuery(combinedSearchTarget, rawInput)) {
             if (rawName !== "") {
                 var div = document.createElement('div');
                 div.className = 'dropdown-item';
@@ -2898,6 +3146,62 @@ function filterCustomDropdown(systemNum) {
     }
 
     if (matches > 0) dropdown.classList.remove('hidden-dropdown');
+    else dropdown.classList.add('hidden-dropdown');
+}
+
+function filterFieldDropdown(systemNum, fieldType) {
+    var prefix = systemNum === 1 ? 's1_' : 's2_';
+    var inputEl = document.getElementById(prefix + fieldType);
+    var dropdown = document.getElementById(prefix + fieldType + '_dropdown');
+    if (!inputEl || !dropdown) return;
+
+    var rawInput = inputEl.value;
+    if (globalEmployeesData.length === 0 || rawInput.trim() === "") {
+        dropdown.classList.add('hidden-dropdown');
+        return;
+    }
+
+    var keysMap = {
+        'jobTitle': ['الوظيفة', 'المسمى الوظيفي', 'الوظيفه', 'JobTitle', 'Job'],
+        'costCenter': ['مركز التكلفة', 'مركز التكلفه', 'CostCenter'],
+        'deptCode': ['كود الإدارة', 'كود الادارة', 'كود_الإدارة', 'DeptCode']
+    };
+    var keys = keysMap[fieldType] || [];
+
+    var seen = new Set();
+    var matchesList = [];
+
+    for (var i = 0; i < globalEmployeesData.length; i++) {
+        var emp = globalEmployeesData[i];
+        var val = getVal(emp, keys).toString().trim();
+        if (!val) continue;
+
+        var normKey = normalizeArabic(val);
+        if (seen.has(normKey)) continue;
+
+        if (matchesFlexibleQuery(buildFlexibleSearchText(val), rawInput)) {
+            seen.add(normKey);
+            matchesList.push({ val: val, emp: emp, idx: i });
+            if (matchesList.length >= 25) break;
+        }
+    }
+
+    dropdown.innerHTML = "";
+    for (var m = 0; m < matchesList.length; m++) {
+        var item = matchesList[m];
+        var div = document.createElement('div');
+        div.className = 'dropdown-item';
+        div.innerText = item.val;
+        div.onclick = (function(chosenVal, inpElement, ddElement) {
+            return function() {
+                inpElement.value = chosenVal;
+                ddElement.classList.add('hidden-dropdown');
+            };
+        })(item.val, inputEl, dropdown);
+        dropdown.appendChild(div);
+    }
+
+    if (matchesList.length > 0) dropdown.classList.remove('hidden-dropdown');
     else dropdown.classList.add('hidden-dropdown');
 }
 
@@ -3285,22 +3589,22 @@ window.onload = function() {
 };
 
 function calculateTax() {
-    var gross = parseFloat(document.getElementById('grossSalary').value) || 0;
-    var allowance = parseFloat(document.getElementById('allowance').value) || 0;
-    var insurance = parseFloat(document.getElementById('insurance').value) || 0;
-    var prevLoan = parseFloat(document.getElementById('prevLoan').value) || 0;
-    var funds = parseFloat(document.getElementById('funds').value) || 0;
+    var gross = readNumInput('grossSalary');
+    var allowance = readNumInput('allowance');
+    var insurance = readNumInput('insurance');
+    var prevLoan = readNumInput('prevLoan');
+    var funds = readNumInput('funds');
     var personalExemption = 5000;
     
     var isDisabilityChecked = document.getElementById('s1_opt_disability').checked;
     var disabilityEx = 0;
     if (isDisabilityChecked) {
-        disabilityEx = parseFloat(document.getElementById('s1_disabilityEx').value) || 0;
+        disabilityEx = readNumInput('s1_disabilityEx');
         if (disabilityEx < 0) disabilityEx = 0;
     }
 
-    var otherExemption = parseFloat(document.getElementById('otherExemption').value) || 0;
-    var otherDeductions = parseFloat(document.getElementById('otherDeductions').value) || 0;
+    var otherExemption = readNumInput('otherExemption');
+    var otherDeductions = readNumInput('otherDeductions');
 
     var totalEarnings = gross; 
     var totalExemptions = allowance + insurance + prevLoan + funds + personalExemption + disabilityEx + otherExemption;
@@ -3539,34 +3843,34 @@ window.onclick = function(event) {
 };
 
 function calculateTaxETA() {
-    var prevBase = parseFloat(document.getElementById('s2_prevBase').value) || 0;
-    var prevWorkDays = parseFloat(document.getElementById('s2_prevWorkDays').value) || 0;
-    var prevTax = parseFloat(document.getElementById('s2_prevTax').value) || 0;
+    var prevBase = readNumInput('s2_prevBase');
+    var prevWorkDays = readNumInput('s2_prevWorkDays');
+    var prevTax = readNumInput('s2_prevTax');
 
-    var gross = parseFloat(document.getElementById('s2_gross').value) || 0;
+    var gross = readNumInput('s2_gross');
     
-    var daysField = document.getElementById('s2_days').value;
-    var workDays = (daysField === "") ? 0 : parseFloat(daysField);
+    var daysField = document.getElementById('s2_days').value.toString().replace(/٫/g, '.').trim();
+    var workDays = (daysField === "") ? 0 : readNumInput('s2_days');
 
-    var allowance = parseFloat(document.getElementById('s2_allowance').value) || 0;
-    var insurance = parseFloat(document.getElementById('s2_insurance').value) || 0;
+    var allowance = readNumInput('s2_allowance');
+    var insurance = readNumInput('s2_insurance');
     
-    var personalExInput = document.getElementById('s2_personalEx').value;
+    var personalExInput = document.getElementById('s2_personalEx').value.toString().replace(/٫/g, '.').trim();
     var personalEx = (personalExInput === "" || isNaN(parseFloat(personalExInput))) ? 0 : parseFloat(personalExInput);
     if (personalEx < 0) personalEx = 0;
 
     var isDisabilityChecked = document.getElementById('s2_opt_disability').checked;
     var disabilityEx = 0;
     if (isDisabilityChecked) {
-        var disabilityExInput = document.getElementById('s2_disabilityEx').value;
+        var disabilityExInput = document.getElementById('s2_disabilityEx').value.toString().replace(/٫/g, '.').trim();
         disabilityEx = (disabilityExInput === "" || isNaN(parseFloat(disabilityExInput))) ? 0 : parseFloat(disabilityExInput);
         if (disabilityEx < 0) disabilityEx = 0;
         if (disabilityEx > 833.33) disabilityEx = 833.33;
     }
     
-    var prevLoan = parseFloat(document.getElementById('s2_prevLoan').value) || 0;
-    var enteredFunds = parseFloat(document.getElementById('s2_funds').value) || 0;
-    var profits = parseFloat(document.getElementById('s2_profits').value) || 0;
+    var prevLoan = readNumInput('s2_prevLoan');
+    var enteredFunds = readNumInput('s2_funds');
+    var profits = readNumInput('s2_profits');
 
     var otherExemptionsBeforeFunds = allowance + insurance + personalEx + disabilityEx + prevLoan + profits;
     var netBeforeFunds = gross - otherExemptionsBeforeFunds;
